@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Körper &amp; Seele">
+<meta name="theme-color" content="#fdfcf9">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Mein Körper und meine Seele</title>
+<meta name="claude:search" content="Eine Selbstreflexions-App mit einer leuchtenden goldenen Körper-Silhouette und goldener Aura, auf der man Körperstellen antippt. Zusätzlich gibt es die sieben Chakren mit Symbol und Farbe. Zu jedem körperlichen Zeichen erscheint ein mögliches seelisches Thema, mit ausführlicher Beschreibung, Fragen an sich selbst, einer abspielbaren Klangfrequenz, einer Affirmation und einer Übung. Hell, in Gold und Blau, mit Serifenschrift, ähnlich einem spirituellen Nachschlagewerk zu Psychosomatik und Chakren.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE  sanft, ruhig, spirituell; viel Luft, feine goldene Linien
+   IDEA   ein illustriertes Nachschlagewerk zu Körper und Seele: eine leuchtende Figur zum Antippen
+   PICTURE die Silhouette mit Aura und goldenen Punkten an jeder Körperregion
+   COLOUR weißer Himmel, tiefes Nachtblau als Schrift, Gold als Akzent, zartes Himmelblau
+   TYPE   Cormorant Garamond für Titel, EB Garamond für Text
+   LAYOUT Laptop: Figur links (sticky), Inhalte rechts. Handy: Titel, Figur, Bereiche, Liste */
+:root{color-scheme:light dark;--bg:light-dark(#fdfcf9,#0d1424);--bg2:light-dark(#f2f6fc,#131d33);--ink:light-dark(#18264a,#e9eef8);--mut:light-dark(#4f5d7d,#a8b5cf);--gold:light-dark(#a87a26,#dcb565);--gold2:light-dark(#e9d3a2,#6b5629);--blue:light-dark(#2f5ea8,#8fb3ee);--line:light-dark(#e6dcc6,#2a3654);--b1:light-dark(#ffffff,#26375c);--b2:light-dark(#d4e2f5,#17233e);--aura:light-dark(#e3ecf8,#1a2848);--warn:light-dark(#fbeeee,#3a1d22);--warnl:light-dark(#b23b3b,#e88b8b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.6 "EB Garamond",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit}
+a{color:var(--blue)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px,env(safe-area-inset-right,0px)) 0 max(5vw,16px,env(safe-area-inset-left,0px))}
+header{padding-top:env(safe-area-inset-top,0px)}
+footer{padding-bottom:env(safe-area-inset-bottom,0px)}
+header{background:linear-gradient(180deg,var(--bg2),var(--bg));border-bottom:1px solid var(--line)}
+header .wrap{padding-block:clamp(22px,3vw,40px) 20px;display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header h1{font-size:clamp(34px,5vw,52px);cursor:pointer}
+header p{margin:6px 0 0;color:var(--mut);font-style:italic}
+header h1.logo{flex-basis:100%;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:inherit;text-align:center;margin-bottom:6px}
+.logo .lsw{width:clamp(150px,32vw,200px);height:auto;margin:0}
+.logo svg:first-child{width:clamp(140px,26vw,180px);height:auto;margin-bottom:4px}
+.logo .ln{width:clamp(200px,48vw,280px);height:auto;margin-top:6px}
+.logo .lu{font:500 clamp(11px,2.6vw,13px)/1.4 "Avenir Next",Montserrat,"Helvetica Neue",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#b08a3c;margin-top:6px}
+.search{position:relative;flex:0 1 340px}
+.search input{width:100%;font:16px "EB Garamond",serif;padding:12px 16px 12px 42px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);min-height:46px}
+.search svg{position:absolute;left:15px;top:14px;width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:2}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);padding-block:28px 48px}
+.figwrap{position:sticky;top:12px;align-self:start}
+.fig{position:relative;height:min(82vh,700px);min-height:460px;border-radius:28px;overflow:hidden;background:#0c0806;box-shadow:0 0 0 1px var(--gold2)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.hs{cursor:pointer}
+.hs .ring,.hs .echo,.hs .core{transform-box:fill-box;transform-origin:center}
+.hs .ring{fill:none;stroke:#f3c66e;stroke-width:3;opacity:.7;animation:beat 3.2s ease-in-out infinite}
+.hs .echo{fill:none;stroke:#f3c66e;stroke-width:2;opacity:0;animation:echo 3.2s ease-out infinite}
+.hs .core{animation:glow 3.2s ease-in-out infinite}
+.hs.em .ring,.hs.em .echo{stroke:var(--hc)}
+.hs.em .ring{stroke-width:4;opacity:.95}
+.fort{display:flex;align-items:center;gap:8px;margin:8px 0 0;color:var(--mut);font-size:15px;letter-spacing:.05em;text-transform:uppercase}
+.fort i{width:12px;height:12px;border-radius:50%;flex:none}
+.hs:hover .ring,.hs.on .ring,.hs:focus-visible .ring{stroke-width:5;opacity:1}
+.hs.on .echo{stroke-width:3}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.14)}24%{transform:scale(1)}36%{transform:scale(1.08)}50%{transform:scale(1)}}
+@keyframes echo{0%,8%{transform:scale(1);opacity:.55}60%,100%{transform:scale(1.9);opacity:0}}
+@keyframes glow{0%,100%{opacity:.85}12%{opacity:1}36%{opacity:1}}
+.lab{font:500 36px "Cormorant Garamond",serif;fill:#f3e2b8;opacity:.72;cursor:pointer;letter-spacing:.02em}
+.lab:hover,.lab.on{opacity:1;fill:#ffd780}
+.small .lab{font-size:50px}
+.small .lead{stroke-width:2}
+.lead{stroke:#f3c66e;stroke-width:1.2;opacity:.32}
+.aura{cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;justify-content:center}
+.crow{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px;justify-content:center}
+.cb{width:42px;height:42px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;cursor:pointer;padding:0}
+.cb:hover,.cb.on{border-color:var(--cc);background:color-mix(in srgb,var(--cc) 12%,var(--bg))}
+.cf{cursor:pointer}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:16px;display:inline-flex;align-items:center;gap:8px}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chip.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--bg))}
+.vrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;margin:0 0 12px}
+.vrow .vsw{grid-column:2;margin:0}
+.hzb{grid-column:3;justify-self:end;display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--bg));cursor:pointer;padding:0;text-decoration:none}
+.hzb svg{width:36px;height:20px;fill:none;stroke:#b8903c;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hzb svg .hh{fill:#d9a0b4;stroke:#b8903c}
+.hzb:hover,.hzb.on{background:color-mix(in srgb,var(--gold) 26%,var(--bg))}
+.hkcard{border:1px solid color-mix(in srgb,var(--kc) 55%,var(--line));border-radius:22px;padding:20px 22px;margin:18px 0;background:linear-gradient(160deg,color-mix(in srgb,var(--kc) 12%,var(--bg2)),var(--bg2))}
+.hkcard h3{margin:0 0 4px}
+@media(max-width:600px){.vrow{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.vrow .vsw button,.vrow .vsw a{padding:8px 13px;font-size:15px}.hzb{width:46px;height:46px}.hzb svg{width:30px}}
+.vsw{display:flex;margin:0 auto 12px;border:1px solid var(--gold);border-radius:999px;padding:3px;width:max-content;max-width:100%;background:var(--bg)}
+.vsw button,.vsw a{text-decoration:none;display:inline-flex;align-items:center;border:0;background:none;border-radius:999px;padding:8px 18px;min-height:40px;cursor:pointer;font-size:16px;color:var(--ink)}
+.vsw .on{background:color-mix(in srgb,var(--gold) 22%,var(--bg))}
+.emopic{height:min(56vh,440px);min-height:300px;border-radius:28px;background:radial-gradient(circle at 50% 50%,#2a1d10,#0c0806 72%);display:grid;place-items:center;box-shadow:0 0 0 1px var(--gold2)}
+.emopic svg{width:min(70%,300px);height:auto}
+.ecard{border:1px solid var(--line);border-radius:20px;padding:18px 20px;background:var(--bg2)}
+.eaudio{width:100%;margin:10px 0 4px}
+.tbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.tb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 18px;border:1px solid var(--gold);border-radius:999px;background:color-mix(in srgb,var(--gold) 14%,var(--bg));color:var(--ink);font-size:16px;cursor:pointer;text-decoration:none;margin-top:6px}
+.tb svg{width:18px;height:18px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.check{list-style:none;padding:0;margin:0}
+.check li{border-bottom:1px solid var(--line)}
+.check label{display:flex;align-items:center;gap:14px;min-height:54px;cursor:pointer;font-size:19px}
+.check input{width:24px;height:24px;accent-color:var(--gold);flex:none;margin:0}
+.cal{border:1px solid var(--line);border-radius:20px;padding:14px;background:var(--bg2);margin:12px 0 18px}
+.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:20px}
+.calh .btn{padding:2px 16px;font-size:22px}
+.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.wd{text-align:center;font-size:13px;color:var(--mut);padding:4px 0}
+.cd{border:1px solid transparent;background:none;border-radius:12px;min-height:56px;padding:5px 1px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font-size:16px;color:var(--ink);text-decoration:none}
+.cd.heute{border-color:var(--gold)}
+.cd.sel{background:color-mix(in srgb,var(--gold) 18%,var(--bg))}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;max-width:42px}
+.dots i,.clog i,.calk i{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+i.tp{border:1.6px solid var(--gold);box-sizing:border-box;background:none}
+.calk{margin:12px 0 0;display:flex;align-items:baseline;gap:8px}
+.clog{list-style:none;padding:0;margin:0}.clog li{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:18px}.clog i{width:11px;height:11px}
+.ico{flex:none;overflow:visible}
+.ctags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.ctag{display:inline-flex;align-items:center;gap:8px;border:1px solid color-mix(in srgb,var(--cc) 55%,transparent);background:color-mix(in srgb,var(--cc) 10%,var(--bg));border-radius:999px;padding:5px 14px 5px 6px;min-height:44px;cursor:pointer;font-size:16px}
+.clist{list-style:none;margin:0 0 18px;padding:0}
+.clist li{margin:0 0 12px}
+.clist button{display:flex;gap:16px;align-items:center;width:100%;text-align:left;background:var(--bg2);border:1px solid color-mix(in srgb,var(--cc) 45%,var(--line));border-radius:18px;padding:14px 16px;cursor:pointer;color:var(--ink)}
+.clist button:hover{background:color-mix(in srgb,var(--cc) 9%,var(--bg))}
+.ccard{border:1px solid color-mix(in srgb,var(--cc) 40%,var(--line));border-radius:20px;padding:18px 20px;margin:18px 0;background:var(--bg2)}
+.ccard h3{font-size:26px;color:var(--gold);margin:0 0 12px}
+.ccard .player{background:none;border:0;padding:0}
+.mrow{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.mrow img{width:min(100%,300px);border-radius:14px;background:#fdfbf6;box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 35%,transparent);flex:none}
+.mrow div{flex:1 1 220px}
+.mrow p{margin:0 0 8px}
+.ton b{color:var(--gold);letter-spacing:.06em}
+.silbe{width:100%;max-width:340px;margin:2px 0 6px}
+.clist b{display:block;font:600 22px/1.2 "Cormorant Garamond",serif}
+.clist small{color:var(--mut);font-size:16px}
+.chead{display:flex;gap:18px;align-items:center}
+.chead .kicker{margin-bottom:0}
+.cmeta{display:flex;align-items:center;gap:8px;color:var(--mut);margin:14px 0 6px;flex-wrap:wrap}
+.cmeta i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.bh{font-size:26px;color:var(--gold);margin:26px 0 8px}
+.panel h2{font-size:clamp(30px,3.6vw,40px)}
+.kicker{color:var(--gold);font-style:italic;margin:4px 0 18px}
+.intro p{margin:0 0 14px;max-width:62ch}
+.note{border-left:2px solid var(--gold);padding:4px 0 4px 18px;margin:20px 0;color:var(--mut)}
+.note b{color:var(--ink)}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:16px 4px;cursor:pointer}
+.list button:hover{background:color-mix(in srgb,var(--blue) 6%,transparent)}
+.list b{font:600 22px/1.2 "Cormorant Garamond",serif}
+.list span{color:var(--mut);grid-column:1}
+.list em{grid-row:1/3;grid-column:2;align-self:center;color:var(--gold);font-style:normal;font-size:22px}
+.list small{color:var(--gold);font-style:italic;grid-column:1}
+.empty{color:var(--mut);font-style:italic;padding:16px 0}
+/* Detail */
+.detail{max-width:860px;margin:0 auto;padding:24px max(5vw,16px) 56px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 18px;border:1px solid var(--gold);border-radius:999px;background:color-mix(in srgb,var(--gold) 12%,var(--bg));color:var(--ink);text-decoration:none;font-size:16px;cursor:pointer;margin:4px 0 14px}
+.detail h1{font-size:clamp(40px,6vw,60px);margin-top:6px}
+.theme{font:italic 500 clamp(22px,2.6vw,27px)/1.35 "Cormorant Garamond",serif;color:var(--blue);margin:14px 0 26px;max-width:40ch}
+.sec{padding:26px 0;border-top:1px solid var(--line)}
+.sec h3{font-size:28px;margin-bottom:10px;color:var(--gold)}
+.sec p{margin:0 0 10px;max-width:66ch}
+.sec ul{margin:0;padding-left:20px}
+.sec li{margin:6px 0}
+.player{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:22px}
+.orb{position:relative;width:132px;height:132px}
+.orb button{position:absolute;inset:18px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,var(--b1),var(--gold2) 70%,var(--gold));cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 1px var(--gold)}
+.orb button svg{width:30px;height:30px;fill:var(--ink)}
+.orb .w{position:absolute;inset:18px;border-radius:50%;border:1px solid var(--gold);opacity:0}
+.playing .orb .w{animation:wave 3s ease-out infinite}
+.playing .orb .w:nth-child(2){animation-delay:1.5s}
+@keyframes wave{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+.hz{font:600 44px/1 "Cormorant Garamond",serif;white-space:nowrap}
+.hz small{font-size:22px;color:var(--mut)}
+.pmeta{color:var(--mut);margin:4px 0 12px}
+.prow{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:16px}
+.prow label{display:flex;gap:8px;align-items:center}
+input[type=range]{accent-color:var(--gold);width:130px;min-height:44px}
+select{font:16px "EB Garamond",serif;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.timer{font-variant-numeric:tabular-nums;color:var(--gold);white-space:nowrap}
+.aff{font:italic 500 clamp(26px,3.4vw,34px)/1.3 "Cormorant Garamond",serif;margin:6px 0 14px;max-width:30ch}
+.btn{border:1px solid var(--gold);background:none;border-radius:999px;padding:9px 18px;min-height:44px;cursor:pointer;font-size:16px}
+.btn:hover{background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.warn{background:var(--warn);border-left:3px solid var(--warnl);padding:16px 20px;border-radius:0 14px 14px 0;margin:10px 0}
+.warn b{color:var(--warnl)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+footer{border-top:1px solid var(--line);background:var(--bg2);color:var(--mut);font-size:16px}
+footer .wrap{padding-block:24px}
+footer p{margin:0 0 8px;max-width:80ch}
+[hidden]{display:none!important}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.figwrap{position:static}.fig{height:min(62vh,520px);min-height:380px}}
+@media(max-width:600px){.fig{height:auto;min-height:0;aspect-ratio:1216/1313}.player{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.prow{justify-content:center}header .search{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.hs .ring,.hs .echo,.hs .core,.playing .orb .w{animation:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1 id="home" tabindex="0" class="logo" aria-label="Ich bin. Mein Körper, mein Kompass"><svg xmlns="http://www.w3.org/2000/svg" viewBox="8 8 184 184" aria-hidden="true"><defs><linearGradient id="gld" gradientUnits="userSpaceOnUse" x1="20" y1="15" x2="180" y2="190"><stop offset="0" stop-color="#f3dfa2"/><stop offset=".22" stop-color="#c39a45"/><stop offset=".42" stop-color="#f7e8b8"/><stop offset=".6" stop-color="#cfa452"/><stop offset=".8" stop-color="#ecd08a"/><stop offset="1" stop-color="#a9812f"/></linearGradient></defs><path d="M118.89,99.81L144.72,99.55M149.31,99.51L155.16,99.45M118.92,100.86L143.18,101.95M145.83,102.07L153.82,102.44M118.70,101.55L146.31,103.83M118.01,102.40L135.78,104.76M118.80,103.45L142.69,107.83M145.57,108.36L154.00,109.90M117.96,103.92L150.93,111.10M118.14,104.82L153.00,114.07M118.33,105.79L154.21,117.13M116.84,106.47L146.75,117.98M117.01,107.45L131.75,113.91M117.46,108.60L151.13,125.19M116.31,108.75L141.63,122.33M145.90,124.62L150.23,126.94M116.98,110.08L125.83,115.33M115.84,110.67L140.66,127.37M115.19,111.20L145.05,133.22M115.36,112.21L139.31,131.25M113.74,111.79L140.35,134.61M113.85,113.16L129.39,127.93M113.07,113.46L124.31,125.03M113.04,114.96L121.53,124.69M112.04,115.40L131.91,140.83M111.23,115.69L125.64,135.83M127.74,138.76L130.53,142.66M110.40,116.07L130.14,146.59M110.33,117.03L125.60,142.19M127.92,146.02L129.57,148.73M108.86,116.77L120.67,139.13M121.75,141.16L125.76,148.75M107.91,116.75L124.35,151.54M107.29,117.40L111.60,127.69M112.41,129.63L115.08,135.99M106.97,118.34L113.81,136.34M105.69,118.11L115.34,148.84M105.00,118.32L109.69,135.53M110.61,138.90L112.54,146.00M104.15,118.13L111.11,148.50M103.58,118.92L109.84,151.93M102.45,118.26L106.87,151.20M101.87,119.05L103.98,140.62M104.33,144.14L105.25,153.55M100.86,118.31L102.51,153.40M99.92,118.48L99.80,143.91M99.79,146.84L99.75,156.27M99.07,119.10L97.96,141.78M98.28,119.41L97.31,130.27M97.48,117.86L92.74,151.43M96.74,117.72L90.30,152.77M95.74,118.00L90.63,139.61M89.84,142.95L87.54,152.67M94.87,118.23L90.48,133.83M93.78,119.00L87.93,136.88M86.88,140.10L83.85,149.34M93.51,116.94L83.48,143.15M92.41,117.41L83.94,136.84M82.05,141.18L79.01,148.16M91.83,117.28L80.50,141.25M91.34,115.84L78.05,140.12M89.87,116.72L82.15,129.46M79.95,133.09L75.59,140.29M89.42,116.31L70.76,145.08M88.88,115.41L79.24,128.75M77.15,131.65L72.16,138.57M87.97,114.79L64.03,144.22M87.00,114.95L71.63,132.64M86.35,114.17L76.41,124.48M86.64,113.02L59.18,139.79M85.16,112.74L77.10,119.66M74.43,121.95L72.15,123.91M84.99,111.96L60.74,131.30M85.17,110.89L57.80,130.97M83.58,111.06L65.73,123.08M83.98,109.64L52.90,128.33M83.41,108.94L66.48,118.06M83.54,107.88L53.75,122.14M83.24,107.11L68.93,113.17M66.79,114.08L58.77,117.48M83.09,106.27L58.72,115.32M55.13,116.65L46.56,119.83M81.53,106.16L48.50,117.18M82.41,104.83L59.90,111.01M80.99,104.28L46.88,111.95M80.39,103.61L53.40,108.59M81.16,102.55L50.90,106.65M47.76,107.08L43.52,107.65M81.15,101.85L52.69,104.65M80.46,100.85L60.56,101.71M81.75,99.84L60.39,99.65M80.39,99.12L58.33,98.14M80.61,98.18L46.51,94.97M80.34,97.41L63.74,95.22M61.54,94.93L52.59,93.75M80.70,96.67L59.69,93.04M55.78,92.37L52.73,91.84M81.72,95.66L63.13,91.25M59.62,90.42L56.25,89.62M82.14,95.00L59.78,88.74M81.68,93.90L61.68,87.25M81.81,92.98L68.83,87.98M66.92,87.24L63.65,85.97M83.20,93.01L48.18,78.45M83.31,91.87L51.66,76.47M83.81,91.08L54.88,75.15M83.23,89.85L64.59,78.57M60.56,76.13L54.08,72.21M84.40,89.89L54.07,70.24M84.00,88.40L57.72,69.34M85.62,88.48L55.52,64.36M85.37,87.25L61.86,66.77M86.39,87.10L73.28,74.67M86.38,85.90L61.16,59.78M88.17,86.19L70.51,65.59M69.01,63.84L66.41,60.81M88.18,85.04L70.26,62.36M88.61,84.14L66.80,53.77M89.82,84.54L83.06,74.27M90.23,83.35L82.77,70.61M80.77,67.20L77.99,62.46M90.86,83.02L77.39,58.00M92.33,83.68L79.70,56.83M78.66,54.60L76.23,49.44M92.77,83.24L82.88,60.30M93.39,82.51L82.40,53.42M80.78,49.12L79.86,46.68M94.27,82.13L90.14,69.26M95.25,82.19L87.09,51.62M95.80,81.13L87.61,44.36M96.73,81.55L91.61,52.72M97.65,81.51L95.21,62.40M94.87,59.67L94.47,56.58M98.05,80.22L95.42,53.62M99.30,80.89L98.77,66.43M98.65,63.35L98.36,55.41M99.93,80.23L99.83,51.77M100.79,80.51L102.29,43.27M101.66,81.59L103.67,59.22M102.46,81.36L105.89,55.37M106.22,52.83L106.78,48.61M103.35,82.14L107.96,57.50M104.25,80.81L108.91,59.79M104.95,82.11L110.79,60.98M111.58,58.11L113.93,49.61M105.53,82.46L113.47,57.26M106.73,82.04L118.94,49.41M107.64,82.13L121.36,49.99M108.22,82.61L124.37,48.47M109.28,82.55L115.37,71.10M117.18,67.71L121.23,60.09M109.69,83.98L126.97,55.41M110.15,84.75L120.62,69.03M122.83,65.71L126.82,59.72M111.09,84.96L127.62,62.54M129.17,60.44L133.82,54.12M111.52,85.43L133.81,57.22M111.97,86.54L127.72,68.82M113.43,86.18L124.74,74.55M126.46,72.78L130.40,68.72M114.26,86.54L129.09,72.55M114.85,87.12L141.71,63.83M114.25,88.82L140.69,68.07M114.60,89.35L145.21,67.02M115.15,90.08L139.11,74.38M116.20,90.43L147.11,72.18M117.34,90.76L131.84,83.03M116.47,91.90L151.15,74.84M118.35,92.30L140.54,82.98M117.70,93.43L145.95,82.95M117.90,94.07L135.13,88.37M118.86,94.88L140.86,88.89M117.89,96.04L140.81,90.97M118.05,96.83L142.60,92.53M118.60,97.63L150.91,93.51M118.93,98.21L131.31,97.05M119.78,99.13L150.58,97.78" fill="none" stroke="url(#gld)" stroke-width=".5" stroke-linecap="round"/><circle cx="100" cy="100" r="15" fill="url(#gld)"/><circle cx="100" cy="100" r="64" fill="none" stroke="url(#gld)" stroke-width="1.5"/><circle cx="100" cy="100" r="60.5" fill="none" stroke="url(#gld)" stroke-width=".5"/><path d="M161.37,105.37L163.76,105.58M160.66,110.70L163.03,111.11M159.50,115.94L161.82,116.56M157.89,121.07L160.14,121.89M155.83,126.03L158.00,127.05M152.39,130.25L155.43,132.00M150.46,135.33L152.43,136.71M147.19,139.60L149.03,141.14M143.56,143.56L145.25,145.25M139.60,147.19L141.14,149.03M135.33,150.46L136.71,152.43M130.25,152.39L132.00,155.43M126.03,155.83L127.05,158.00M121.07,157.89L121.89,160.14M115.94,159.50L116.56,161.82M110.70,160.66L111.11,163.03M105.37,161.37L105.58,163.76M94.63,161.37L94.42,163.76M89.30,160.66L88.89,163.03M84.06,159.50L83.44,161.82M78.93,157.89L78.11,160.14M73.97,155.83L72.95,158.00M69.75,152.39L68.00,155.43M64.67,150.46L63.29,152.43M60.40,147.19L58.86,149.03M56.44,143.56L54.75,145.25M52.81,139.60L50.97,141.14M49.54,135.33L47.57,136.71M47.61,130.25L44.57,132.00M44.17,126.03L42.00,127.05M42.11,121.07L39.86,121.89M40.50,115.94L38.18,116.56M39.34,110.70L36.97,111.11M38.63,105.37L36.24,105.58M38.63,94.63L36.24,94.42M39.34,89.30L36.97,88.89M40.50,84.06L38.18,83.44M42.11,78.93L39.86,78.11M44.17,73.97L42.00,72.95M47.61,69.75L44.57,68.00M49.54,64.67L47.57,63.29M52.81,60.40L50.97,58.86M56.44,56.44L54.75,54.75M60.40,52.81L58.86,50.97M64.67,49.54L63.29,47.57M69.75,47.61L68.00,44.57M73.97,44.17L72.95,42.00M78.93,42.11L78.11,39.86M84.06,40.50L83.44,38.18M89.30,39.34L88.89,36.97M94.63,38.63L94.42,36.24M105.37,38.63L105.58,36.24M110.70,39.34L111.11,36.97M115.94,40.50L116.56,38.18M121.07,42.11L121.89,39.86M126.03,44.17L127.05,42.00M130.25,47.61L132.00,44.57M135.33,49.54L136.71,47.57M139.60,52.81L141.14,50.97M143.56,56.44L145.25,54.75M147.19,60.40L149.03,58.86M150.46,64.67L152.43,63.29M152.39,69.75L155.43,68.00M155.83,73.97L158.00,72.95M157.89,78.93L160.14,78.11M159.50,84.06L161.82,83.44M160.66,89.30L163.03,88.89M161.37,94.63L163.76,94.42" fill="none" stroke="url(#gld)" stroke-width=".5"/><path d="M100.00,27.00L97.70,36.04L100.00,43.00L102.30,36.04Z" fill="url(#gld)"/><path d="M170.00,100.00L163.96,97.70L157.00,100.00L163.96,102.30Z" fill="url(#gld)"/><path d="M100.00,170.00L102.30,163.96L100.00,157.00L97.70,163.96Z" fill="url(#gld)"/><path d="M30.00,100.00L36.04,102.30L43.00,100.00L36.04,97.70Z" fill="url(#gld)"/><g fill="url(#gld)"><circle cx="181.55" cy="108.57" r="2.4"/><circle cx="177.99" cy="125.34" r="2.4"/><circle cx="171.01" cy="141.00" r="2.4"/><circle cx="160.94" cy="154.87" r="2.4"/><circle cx="148.20" cy="166.34" r="2.4"/><circle cx="133.35" cy="174.91" r="2.4"/><circle cx="117.05" cy="180.21" r="2.4"/><circle cx="100.00" cy="182.00" r="2.4"/><circle cx="82.95" cy="180.21" r="2.4"/><circle cx="66.65" cy="174.91" r="2.4"/><circle cx="51.80" cy="166.34" r="2.4"/><circle cx="39.06" cy="154.87" r="2.4"/><circle cx="28.99" cy="141.00" r="2.4"/><circle cx="22.01" cy="125.34" r="2.4"/><circle cx="18.45" cy="108.57" r="2.4"/><circle cx="18.45" cy="91.43" r="2.4"/><circle cx="22.01" cy="74.66" r="2.4"/><circle cx="28.99" cy="59.00" r="2.4"/><circle cx="39.06" cy="45.13" r="2.4"/><circle cx="51.80" cy="33.66" r="2.4"/><circle cx="66.65" cy="25.09" r="2.4"/><circle cx="82.95" cy="19.79" r="2.4"/><circle cx="100.00" cy="18.00" r="2.4"/><circle cx="117.05" cy="19.79" r="2.4"/><circle cx="133.35" cy="25.09" r="2.4"/><circle cx="148.20" cy="33.66" r="2.4"/><circle cx="160.94" cy="45.13" r="2.4"/><circle cx="171.01" cy="59.00" r="2.4"/><circle cx="177.99" cy="74.66" r="2.4"/><circle cx="181.55" cy="91.43" r="2.4"/></g></svg><svg class="ln" viewBox="14 34 280 96" aria-hidden="true"><defs><linearGradient id="gln" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="285" y2="0"><stop offset="0" stop-color="#a9812f"/><stop offset=".25" stop-color="#cfa452"/><stop offset=".5" stop-color="#f7e8b8"/><stop offset=".75" stop-color="#cfa452"/><stop offset="1" stop-color="#a9812f"/></linearGradient></defs><text x="20" y="120" font-family="'Bodoni 72',Didot,'Playfair Display',serif" font-size="100" font-weight="400" font-style="normal" fill="url(#gln)">Ich bin</text><g fill="none" stroke="url(#gln)" stroke-width="1.4" stroke-linecap="round"><path d="M86.5,80 C84,75.5 77.5,77 77,84 C76.5,92 82.5,98 90,96.8 C100,95 108.5,84 116.5,75.5"/><path d="M178,95 C181,99.5 188,103 195,101.2 C203,99 207,88 211.5,77 C215,68.5 221,62.5 225,55.5 C228,49.5 226.5,43.5 221,43.6 C216,43.7 213.5,49 216.2,53.4"/></g></svg><svg class="lsw" viewBox="0 0 220 26" aria-hidden="true"><defs><linearGradient id="gsw" x1="0" x2="1"><stop offset="0" stop-color="#b8903c"/><stop offset=".5" stop-color="#f2dea0"/><stop offset="1" stop-color="#b8903c"/></linearGradient></defs><path d="M18,15 C46,23 78,22 100,14 C110,10.5 114,5 108.5,4.6 C103,4.2 104.5,12 112,15.5 C128,22.5 162,21 202,10" fill="none" stroke="url(#gsw)" stroke-width="1.4" stroke-linecap="round"/><circle cx="17" cy="14.6" r="2.4" fill="url(#gsw)"/><circle cx="203" cy="9.6" r="2.1" fill="url(#gsw)"/></svg><span class="lu">Mein Körper – mein Kompass</span></h1>
+  <div><p>Tippe eine Körperstelle an und höre, was dein Körper dir sagen möchte.</p></div>
+  <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+  <input id="q" type="search" placeholder="Symptom oder Gefühl suchen, z. B. Scham" aria-label="Suchen"></div>
+</div></header>
+
+<main id="vHome" class="wrap main">
+  <div class="figwrap"><div class="vrow"><div class="vsw" id="vsw"><button data-m="koerper" class="on">Körper</button><button data-m="gefuehle">Gefühle &amp; Emotionen</button></div><button class="hzb" id="hzb" aria-label="Herzklänge: Selbstliebe und Aura-Reinigung" title="Herzklänge"></button></div><div class="fig" id="fig"></div><div class="emo" id="emo" hidden></div><div class="tbar" id="tbar"></div><div class="chips" id="chips"></div><div class="crow" id="crow"></div></div>
+  <section class="panel" id="panel"></section>
+</main>
+
+<article id="vDetail" class="detail" hidden></article>
+
+<footer><div class="wrap">
+  <p><b>Bitte achte auf deinen Körper.</b> Die Deutungen stammen aus der psychosomatischen und spirituellen Tradition (u. a. Louise Hay, Rüdiger Dahlke, Chakrenlehre). Sie sind Einladungen zur Selbstbefragung, keine medizinischen Ursachen. Frequenzen und innere Arbeit können wunderbar begleiten, eine Behandlung ersetzen sie nicht. Beides darf nebeneinander bestehen.</p>
+  <p>Im Notfall: 112.</p>
+</div></footer>
+
+<script>
+{
+const HZ={174:'Sicherheit und Linderung',285:'Regeneration und Erneuerung',396:'Angst und Schuld loslassen, Erdung',417:'Veränderung zulassen, Altes lösen',432:'Ruhe und tiefe Entspannung',528:'Wandlung und Selbstliebe',639:'Verbindung, Herz und Beziehung',741:'Ausdruck, Klarheit, die eigene Stimme',852:'Intuition und innere Wahrnehmung',963:'Verbindung zum großen Ganzen, Urvertrauen'};
+const W112='Kommen Lähmungen, Sprachprobleme, ein hängender Mundwinkel oder Sehstörungen plötzlich dazu, ruf sofort die 112.';
+const R=[
+{id:'kopf',n:'Kopf & Nervensystem',s:'Kopf',k:'',c:'#7a5fb0',x:[
+{n:'Kopfschmerzen',t:'Selbstkritik, Druck, zu viel Kontrolle, sich selbst nicht genügen',d:'Wenn der Kopf schmerzt, arbeitet oft der innere Antreiber auf Hochtouren. Gedanken kreisen, du prüfst dich selbst streng und gönnst dir keine Pause. Der Schmerz kann eine Einladung sein, aus dem Kopf zurück in den Körper zu kommen.',q:['Wo stelle ich gerade zu hohe Ansprüche an mich?','Was würde ich einer Freundin in meiner Lage sagen?'],a:'Ich bin genug, so wie ich jetzt bin.',u:'Lege beide Hände an die Schläfen, atme vier Sekunden ein und sechs Sekunden aus. Bei jedem Ausatmen lässt du die Stirn ein wenig weicher werden. Zehn Atemzüge.',i:'Schreibe drei Dinge auf, die heute nicht perfekt sein müssen.',hz:174,w:'Ein plötzlicher, extrem heftiger Kopfschmerz („wie nie zuvor“) oder Kopfschmerz mit Fieber und Nackensteife gehört sofort in ärztliche Hände (112).'},
+{n:'Migräne',t:'Perfektionismus, Widerstand gegen Zwang, „alles im Griff haben müssen“',d:'Migräne zwingt zum Rückzug, oft genau dann, wenn alles „funktionieren“ muss. Sie kann zeigen, wie viel Spannung entsteht, wenn du dich gegen eigene Bedürfnisse durchsetzt. Der dunkle, stille Raum, den sie verlangt, ist vielleicht genau das, was deine Seele sucht.',q:['Wogegen wehre ich mich innerlich, ohne es auszusprechen?','Wo darf ich die Kontrolle ein Stück abgeben?'],a:'Ich darf loslassen. Das Leben trägt mich auch, wenn ich nicht alles halte.',u:'Lege dich hin, eine Hand auf den Bauch. Stell dir vor, wie mit jedem Ausatmen ein Teil der Anspannung aus dem Kopf nach unten in die Erde fließt.',i:'Plane eine bewusste Pause ein, bevor du sie brauchst.',hz:432},
+{n:'Schwindel',t:'Überforderung, fehlender innerer Halt, die Orientierung verloren',d:'Schwindel zeigt sich, wenn sich der Boden unter den Füßen unsicher anfühlt. Vielleicht passiert gerade zu viel auf einmal, oder du weißt nicht mehr genau, wohin dein Weg führt. Dein Körper bittet dich, langsamer zu werden und dich neu zu erden.',q:['Was dreht sich in meinem Leben gerade zu schnell?','Was gibt mir sicheren Halt?'],a:'Ich stehe sicher. Ich finde meinen Weg Schritt für Schritt.',u:'Setze dich, stelle beide Füße fest auf den Boden und drücke sie sanft hinein. Benenne laut fünf Dinge, die du siehst, und vier, die du hörst.',i:'Reduziere heute eine Sache auf deiner Liste.',hz:396,w:'Plötzlicher Drehschwindel mit Sprachstörung, Lähmung oder Sehstörung: sofort 112.'},
+{n:'Tinnitus, Ohrenprobleme',t:'Nicht mehr hinhören wollen, die eigene innere Stimme wird übertönt',d:'Wenn es im Ohr rauscht oder pfeift, ist es im Außen oft schon lange zu laut. Vielleicht hörst du viel auf andere und wenig auf dich. Das Geräusch kann dich daran erinnern, deiner eigenen leisen Stimme wieder Raum zu geben.',q:['Wessen Stimme ist in meinem Leben gerade am lautesten?','Was sagt meine innere Stimme, wenn es still wird?'],a:'Ich höre auf meine innere Stimme. Sie ist klar und weise.',u:'Lege die Handflächen locker über die Ohren und summe zehn Atemzüge lang einen tiefen Ton. Spüre die Schwingung im Kopf.',i:'Gönne dir täglich zehn Minuten echte Stille, ohne Handy.',hz:852},
+{n:'Augenprobleme',t:'Etwas (bei sich oder anderen) nicht sehen wollen',d:'Die Augen sind unser Fenster zur Welt. Wenn sie Beschwerden machen, lohnt sich die Frage, was gerade schwer anzusehen ist. Manchmal ist es eine Wahrheit über einen Menschen, manchmal eine über uns selbst.',q:['Was möchte ich gerade lieber nicht sehen?','Wie sähe meine Situation aus, wenn ich ehrlich hinschaue?'],a:'Ich sehe klar und mit liebevollen Augen.',u:'Reibe die Handflächen warm und lege sie über die geschlossenen Augen. Atme ruhig und genieße die Dunkelheit für eine Minute.',i:'Schaue heute bewusst in die Ferne, in den Himmel oder ins Grüne.',hz:852,w:'Plötzlicher Sehverlust, Doppelbilder oder Lichtblitze bitte sofort ärztlich abklären.'},
+{n:'Schlafstörungen',t:'Kontrolle nicht abgeben können, Sorgen, fehlendes Urvertrauen',d:'Einschlafen heißt, sich hinzugeben. Wenn die Gedanken in der Nacht wach bleiben, hält etwas in dir Wache, als müsste es aufpassen. Dein Körper wünscht sich Sicherheit, um loslassen zu können.',q:['Worüber wache ich, während ich schlafen sollte?','Was dürfte ich heute Nacht in andere Hände legen?'],a:'Ich bin sicher. Ich lasse den Tag los und vertraue der Nacht.',u:'Atme 4 Sekunden ein, halte 7 Sekunden, atme 8 Sekunden aus. Viermal wiederholen.',i:'Schreibe vor dem Schlafen alle Sorgen auf einen Zettel und lege ihn aus dem Schlafzimmer.',hz:963}]},
+{id:'kehle',n:'Mund, Hals & Kehle',s:'Kehle',k:'',c:'#3a7bc8',x:[
+{n:'Taubheit im Mund',t:'Worte zurückhalten, Gefühle betäuben, nicht sprechen dürfen, Schutz vor Schmerz',d:'Taubheit ist ein Schutz. Wo wir früher nicht sprechen durften oder für unsere Worte verletzt wurden, kann der Körper lernen, lieber nichts mehr zu spüren. Die Taubheit zeigt dir, wo ein Teil von dir noch schweigt, um sicher zu sein.',q:['Was durfte ich früher nicht sagen?','Was würde ich sagen, wenn ich keine Angst vor den Folgen hätte?'],a:'Meine Worte sind willkommen. Ich darf sprechen und gehört werden.',u:'Summe mit geschlossenen Lippen einen warmen Ton und spüre, wie Lippen und Zunge vibrieren. Sprich danach leise einen Satz aus, der dir wichtig ist.',i:'Schreibe einen Brief an die Person, der du etwas nie sagen konntest. Du musst ihn nicht abschicken.',hz:741,w:'Taubheit im Mund, die plötzlich oder nur auf einer Seite auftritt, sollte ärztlich abgeklärt werden. Kommen Sprachprobleme oder ein hängender Mundwinkel dazu, ruf sofort die 112.'},
+{n:'Bläschen und Aphthen im Mund',t:'Unausgesprochene Worte, die „brennen“, heruntergeschluckte Kränkung',d:'Bläschen im Mund brennen, wie Worte brennen, die nicht heraus durften. Oft gibt es eine Kränkung, die du heruntergeschluckt hast, um Frieden zu halten. Dein Mund zeigt dir, dass sie noch da ist.',q:['Welche Kränkung habe ich zuletzt heruntergeschluckt?','Was hätte ich in dem Moment gern gesagt?'],a:'Ich darf aussprechen, was mich verletzt. Meine Gefühle zählen.',u:'Sprich allein und laut aus, was dich gekränkt hat, ganz ungefiltert. Atme danach dreimal tief aus, als würdest du etwas wegpusten.',i:'Wähle eine kleine Sache, die du heute freundlich, aber klar ansprichst.',hz:741},
+{n:'Lippenherpes',t:'Zurückgehaltene verletzende Worte, Bitterkeit, Scham, Nähe und Abgrenzung',d:'Herpes erscheint oft in Zeiten von Stress und an der Grenze zwischen innen und außen. Er kann zeigen, dass Nähe und Abgrenzung gerade nicht im Gleichgewicht sind. Vielleicht liegen dir scharfe Worte auf den Lippen, oder du schämst dich für etwas.',q:['Wem gegenüber fühle ich gerade Bitterkeit?','Wo wünsche ich mir mehr Abstand oder mehr Nähe?'],a:'Ich setze liebevolle Grenzen. Ich darf Nähe wählen, wie sie mir guttut.',u:'Lege die Fingerspitzen sanft auf die Lippen und sage innerlich: „Ich entscheide, was ich hereinlasse und was ich hinausgebe.“',i:'Sag heute einmal bewusst Nein zu etwas, das dir nicht guttut.',hz:639},
+{n:'Halsschmerzen, Heiserkeit',t:'Ärger herunterschlucken, nicht für sich einstehen',d:'Der Hals ist der Weg vom Herzen nach außen. Wenn er schmerzt oder die Stimme wegbleibt, steckt oft Ärger darin, der nicht ausgesprochen wurde. Dein Körper fragt dich, wo du für dich einstehen möchtest.',q:['Worüber ärgere ich mich, ohne es zu zeigen?','Wo habe ich zuletzt nicht für mich eingestanden?'],a:'Ich stehe für mich ein. Meine Stimme hat Kraft.',u:'Trinke langsam etwas Warmes. Lege eine Hand an den Hals und summe die Vokale A, O und U, jeweils drei Atemzüge lang.',i:'Formuliere einen Satz, der mit „Ich möchte …“ beginnt, und sag ihn heute laut.',hz:741},
+{n:'Kloß im Hals',t:'Ungeweinte Tränen, Trauer, Angst',d:'Der Kloß im Hals ist oft eine Träne, die nicht fließen durfte. Trauer oder Angst sitzen fest, weil gerade kein Platz für sie war. Sie wollen nicht weg, sie wollen gefühlt werden.',q:['Welche Trauer habe ich noch nicht zugelassen?','Wann habe ich das letzte Mal wirklich geweint?'],a:'Meine Tränen dürfen fließen. Fühlen ist heilsam.',u:'Lege eine Hand auf die Brust, eine an den Hals. Atme seufzend aus. Erlaube jedem Gefühl, das kommt, da zu sein.',i:'Höre ein Lied, das dich berührt, und lass zu, was kommt.',hz:639},
+{n:'Kieferverspannung, Zähneknirschen',t:'Unterdrückte Wut, „die Zähne zusammenbeißen und durchhalten“',d:'Wer die Zähne zusammenbeißt, hält durch, auch wenn es längst zu viel ist. Nachts arbeitet die Wut weiter, die am Tag keinen Raum bekam. Der Kiefer zeigt dir, wie viel Kraft du ins Aushalten steckst.',q:['Was halte ich gerade nur noch aus?','Wofür würde ich meine Kraft lieber einsetzen?'],a:'Ich darf weich werden. Ich muss nicht alles aushalten.',u:'Öffne den Mund weit, gähne bewusst und massiere mit kreisenden Fingern die Kiefermuskeln vor den Ohren eine Minute lang.',i:'Lass deine Wut bewegt heraus: schnell gehen, tanzen, ein Kissen schütteln.',hz:417},
+{n:'Zahnprobleme',t:'Schwierigkeiten mit Entscheidungen, sich nicht durchbeißen können',d:'Mit den Zähnen packen wir zu und beißen uns durch. Wenn sie Probleme machen, kann eine Entscheidung offen sein, die du vor dir herschiebst. Oder du traust dir gerade nicht zu, dich durchzusetzen.',q:['Welche Entscheidung schiebe ich vor mir her?','Wo möchte ich mich mehr durchsetzen?'],a:'Ich treffe klare Entscheidungen und vertraue mir.',u:'Schreibe die offene Entscheidung auf. Notiere je drei Gründe dafür und dagegen. Spüre in den Körper, welche Seite sich leichter anfühlt.',i:'Triff heute eine kleine Entscheidung sofort, statt sie zu vertagen.',hz:396},
+{n:'Schilddrüse',t:'Nicht zum Zug kommen, im fremden Tempo leben, unterdrückter Selbstausdruck',d:'Die Schilddrüse regelt unser Tempo. Wenn sie aus dem Takt gerät, lebst du vielleicht im Rhythmus anderer und nicht in deinem eigenen. Sie lädt dich ein, deinen Platz und dein Tempo zurückzufordern.',q:['In wessen Tempo lebe ich gerade?','Wann komme ich selbst endlich zum Zug?'],a:'Ich lebe in meinem eigenen Rhythmus. Ich nehme mir meinen Platz.',u:'Lege die Hand sanft auf den unteren Hals und summe leise. Stell dir ein klares Blau vor, das sich dort ausbreitet.',i:'Plane diese Woche eine Sache, die nur für dich ist, in deinem Tempo.',hz:741,w:'Veränderungen an der Schilddrüse sollten ärztlich begleitet werden, ein Bluttest schafft Klarheit.'}]},
+{id:'herz',n:'Brust, Herz & Atmung',s:'Herz',k:'',c:'#3f9a6a',x:[
+{n:'Herzrasen, Herzstolpern',t:'Angst, Überforderung, Liebe nicht zulassen können',d:'Wenn das Herz rast oder stolpert, gerät etwas aus dem Takt. Oft ist es Angst oder ein Zuviel an Anforderungen. Manchmal ist es auch die Angst, sich zu öffnen und Liebe wirklich anzunehmen.',q:['Wovor hat mein Herz gerade Angst?','Wo halte ich Liebe auf Abstand?'],a:'Mein Herz ist sicher. Ich darf lieben und geliebt werden.',u:'Lege beide Hände aufs Herz. Atme fünf Sekunden ein und fünf Sekunden aus, zwei Minuten lang. Das beruhigt den Herzrhythmus.',i:'Lass heute bewusst ein Kompliment oder eine Umarmung ganz bei dir ankommen.',hz:639,w:'Herzrasen mit Brustschmerz, Atemnot oder Ohnmacht: sofort 112. Wiederkehrendes Herzstolpern bitte ärztlich abklären.'},
+{n:'Engegefühl in der Brust',t:'Unterdrückte Trauer, Angst, ein verschlossenes Herz',d:'Enge in der Brust fühlt sich an, als hätte sich ein Panzer ums Herz gelegt. Oft schützt er vor Trauer oder Angst, die zu groß schien. Dein Herz möchte wieder Raum bekommen.',q:['Was trage ich in meinem Herzen, das ich niemandem zeige?','Wann habe ich mein Herz verschlossen und warum?'],a:'Ich öffne mein Herz Schritt für Schritt. Ich bin geschützt und frei.',u:'Öffne die Arme weit zur Seite, ziehe die Schulterblätter sanft zusammen und atme in die Brust. Fünf langsame Atemzüge.',i:'Erzähle einem vertrauten Menschen, wie es dir wirklich geht.',hz:639,w:'Druck oder Enge in der Brust, die in Arm, Kiefer oder Rücken ausstrahlt, mit Schweiß oder Übelkeit: sofort 112.'},
+{n:'Asthma, Atemnot',t:'Sich erdrückt fühlen, sich keinen Raum nehmen dürfen',d:'Atmen heißt, sich Raum zu nehmen. Wenn die Luft knapp wird, fühlt sich das Leben vielleicht eng und erdrückend an. Dein Körper erinnert dich daran, dass du Platz haben darfst.',q:['Wer oder was nimmt mir gerade die Luft?','Wo möchte ich mir mehr Raum nehmen?'],a:'Ich darf mir Raum nehmen. Ich atme frei und weit.',u:'Atme durch die Nase ein und mit gespitzten Lippen langsam aus, als würdest du eine Kerze flackern lassen, ohne sie auszupusten. Zwei Minuten.',i:'Geh heute raus an die frische Luft, auch wenn es nur zehn Minuten sind.',hz:639,w:'Akute Atemnot, blaue Lippen oder ein Anfall, der nicht nachlässt: sofort 112.'},
+{n:'Husten',t:'Etwas loswerden wollen, sich Gehör verschaffen wollen',d:'Husten will etwas hinausbefördern. Vielleicht gibt es etwas, das dir im Hals steckt und raus möchte. Oder du wünschst dir, endlich gehört zu werden.',q:['Was möchte ich unbedingt loswerden?','Wo fühle ich mich nicht gehört?'],a:'Ich lasse los, was mir nicht dient. Ich werde gehört.',u:'Atme tief ein und lass den Atem mit einem lauten „Ha“ hinaus. Dreimal. Spüre, wie sich die Brust leert.',i:'Sag heute einer Person klar, was dir wichtig ist.',hz:741},
+{n:'Erkältung',t:'„Die Nase voll haben“, eine Pause brauchen, Rückzug',d:'Eine Erkältung holt dich oft genau dann aus dem Alltag, wenn du zu lange durchgehalten hast. Sie sagt: Es ist genug. Zeit für Rückzug, Wärme und Ruhe.',q:['Wovon habe ich gerade wirklich die Nase voll?','Wann habe ich mir zuletzt eine echte Pause gegönnt?'],a:'Ich darf ruhen. Erholung ist ein Geschenk an mich.',u:'Kuschel dich warm ein, lege die Hände auf den Bauch und erlaube dir, nichts zu tun.',i:'Sage einen Termin ab, ohne schlechtes Gewissen.',hz:285}]},
+{id:'ruecken',n:'Rücken & Schultern',s:'Rücken',k:'Halt und Last',c:'#b8962e',x:[
+{n:'Nacken',t:'Starrheit, „Nackenschläge“, eine Last im Nacken sitzen haben',d:'Im Nacken sitzt, was uns im Leben getroffen hat oder uns im Nacken sitzt: Druck, Termine, Erwartungen. Ein steifer Nacken kann zeigen, dass du stur geradeaus schaust und nicht mehr nach links und rechts.',q:['Was sitzt mir gerade im Nacken?','Wo bin ich unbeweglich geworden?'],a:'Ich bin beweglich und offen für neue Sichtweisen.',u:'Lass den Kopf langsam zur rechten Schulter sinken, atme dreimal, dann zur linken. Zeichne danach mit der Nase kleine Kreise in die Luft.',i:'Schau dir eine Situation bewusst aus der Sicht des anderen an.',hz:417},
+{n:'Schultern',t:'Zu viel Verantwortung tragen, die Lasten anderer schultern',d:'Die Schultern tragen. Wenn sie schmerzen, trägst du vielleicht mehr, als dir gehört: die Sorgen der Familie, die Arbeit der anderen, die Stimmung im Raum. Nicht alles ist deine Aufgabe.',q:['Welche Last gehört eigentlich gar nicht mir?','Wen könnte ich um Unterstützung bitten?'],a:'Ich gebe zurück, was nicht meins ist. Ich trage nur, was zu mir gehört.',u:'Ziehe die Schultern beim Einatmen hoch zu den Ohren, halte kurz und lass sie beim Ausatmen mit einem Seufzer fallen. Fünfmal.',i:'Gib heute eine Aufgabe ab.',hz:417},
+{n:'Oberer Rücken',t:'Fehlende emotionale Unterstützung, zurückgehaltene Liebe',d:'Der obere Rücken liegt hinter dem Herzen. Schmerzen dort können zeigen, dass du dich nicht gestützt fühlst oder Liebe zurückhältst. Rückhalt beginnt manchmal damit, ihn zuzulassen.',q:['Von wem wünsche ich mir mehr Rückhalt?','Wem halte ich meine Liebe gerade vor?'],a:'Ich werde unterstützt. Ich darf Hilfe und Liebe annehmen.',u:'Lehne dich mit dem Rücken an eine Wand und spüre, wie sie dich hält. Atme in den Rücken hinein, zwei Minuten.',i:'Bitte heute jemanden um Hilfe, auch bei etwas Kleinem.',hz:639},
+{n:'Unterer Rücken',t:'Existenzangst, Geldsorgen, fehlender Halt im Leben',d:'Der untere Rücken trägt unser Gewicht und ist eng mit dem Gefühl von Sicherheit verbunden. Existenzangst und Geldsorgen setzen sich gern hier fest. Dein Körper sucht festen Boden.',q:['Wovor habe ich materiell Angst?','Was gibt mir Sicherheit, unabhängig vom Geld?'],a:'Ich bin gehalten und versorgt. Das Leben trägt mich.',u:'Lege dich auf den Rücken, ziehe die Knie zur Brust und wiege dich sanft hin und her. Eine Minute.',i:'Schreibe auf, was in deinem Leben heute schon sicher ist.',hz:396,w:'Rückenschmerzen mit Taubheit im Gesäß- oder Genitalbereich oder Problemen beim Wasserlassen: sofort in die Notaufnahme.'}]},
+{id:'bauch',n:'Bauch & Verdauung',s:'Bauch',k:'',c:'#d9832b',x:[
+{n:'Magenschmerzen',t:'Etwas nicht verdauen können, Angst vor Neuem',d:'Der Magen verdaut nicht nur Essen, sondern auch Erlebnisse. Wenn er schmerzt, liegt dir vielleicht etwas schwer im Magen. Oder etwas Neues kommt auf dich zu, das dir Angst macht.',q:['Was liegt mir gerade schwer im Magen?','Welches Neue macht mir Angst?'],a:'Ich verarbeite das Leben in meinem Tempo. Neues darf kommen.',u:'Lege beide Hände auf den Oberbauch und kreise sie langsam im Uhrzeigersinn. Atme warm in den Bauch.',i:'Iss heute eine Mahlzeit ganz in Ruhe, ohne Bildschirm.',hz:528},
+{n:'Sodbrennen',t:'Wut, die hochkommt, „sauer sein“',d:'Sodbrennen steigt auf wie Ärger, der hochkocht. Vielleicht bist du auf jemanden sauer und schluckst es herunter. Die Säure sucht einen Weg nach draußen.',q:['Auf wen oder was bin ich gerade sauer?','Wie könnte ich meinen Ärger ehrlich zeigen?'],a:'Ich drücke meinen Ärger klar und ruhig aus.',u:'Setze dich aufrecht, lege eine Hand auf den Magen und atme langsam aus, als würdest du durch einen Strohhalm blasen.',i:'Schreibe deinen Ärger ungefiltert auf und zerreiße das Blatt danach.',hz:528},
+{n:'Übelkeit',t:'Ablehnung einer Situation oder eines Menschen',d:'Übelkeit ist ein klares Nein des Körpers. Etwas in deinem Leben will dein Inneres nicht aufnehmen. Dein Bauch spürt oft früher als der Kopf, was nicht stimmt.',q:['Was oder wer ist mir gerade zuwider?','Wozu sage ich Ja, obwohl ich Nein meine?'],a:'Ich vertraue meinem Bauchgefühl. Ich darf ablehnen, was mir nicht guttut.',u:'Atme frische Luft, lege eine Hand auf den Bauch und atme bewusst langsam aus. Lass die Augen auf einem ruhigen Punkt ruhen.',i:'Nimm eine Situation in den Blick, aus der du dich lösen möchtest.',hz:417},
+{n:'Verstopfung',t:'Festhalten, Kontrolle, Angst vor dem Loslassen',d:'Verstopfung zeigt, wie schwer das Loslassen fällt. Vielleicht hältst du an alten Gewohnheiten, Dingen oder Menschen fest. Oder du kontrollierst viel, damit nichts schiefgeht.',q:['Woran halte ich fest, obwohl es vorbei ist?','Was passiert, wenn ich die Kontrolle lockere?'],a:'Ich lasse los, was vorbei ist. Ich vertraue dem Fluss des Lebens.',u:'Massiere den Bauch in großen Kreisen im Uhrzeigersinn, fünf Minuten. Trinke danach ein großes Glas warmes Wasser.',i:'Räume heute eine Schublade aus und gib etwas weg.',hz:417},
+{n:'Durchfall',t:'Angst, Fluchtimpuls, etwas schnell loswerden wollen',d:'Durchfall will etwas so schnell wie möglich hinaus. Oft steckt Angst oder ein Fluchtimpuls dahinter. Dein Körper reagiert, bevor du verstehst, wovor du weglaufen möchtest.',q:['Wovor möchte ich gerade am liebsten fliehen?','Was würde mir helfen, zu bleiben und mich sicher zu fühlen?'],a:'Ich bin sicher. Ich darf bleiben und mich schützen.',u:'Lege eine warme Hand auf den Unterbauch. Atme ruhig ein und sprich beim Ausatmen innerlich: „Ich bin hier. Ich bin sicher.“',i:'Gönn dir Wärme, Ruhe und leichtes Essen.',hz:396,w:'Durchfall mit Blut, hohem Fieber oder länger als drei Tage bitte ärztlich abklären.'},
+{n:'Reizdarm',t:'Ständige innere Anspannung, Unsicherheit',d:'Der Darm reagiert fein auf Anspannung. Wenn er dauerhaft gereizt ist, steht dein inneres System vielleicht ständig in Bereitschaft. Er wünscht sich Sicherheit und Ruhe.',q:['Wann war ich zuletzt wirklich entspannt?','Was verunsichert mich im Alltag immer wieder?'],a:'Ich darf zur Ruhe kommen. In mir ist ein sicherer Ort.',u:'Lege dich hin, ein warmes Kissen oder eine Wärmflasche auf den Bauch, und atme zehn Minuten langsam in die Wärme hinein.',i:'Baue feste Ruhezeiten in deinen Tag ein.',hz:432},
+{n:'Leber, Galle',t:'Groll, Bitterkeit, alte Wut',d:'Leber und Galle gelten als Sitz von Groll und alter Wut. Was nicht vergeben werden konnte, kann bitter werden. Sie laden dich ein, alten Ballast anzuschauen, für dich selbst.',q:['Wem grolle ich schon lange?','Was würde mir Vergebung schenken, nicht dem anderen, sondern mir?'],a:'Ich löse alten Groll. Ich wähle Frieden für mich.',u:'Lege die rechte Hand unter den rechten Rippenbogen. Atme tief und stell dir vor, wie dort ein frisches Grün alte Bitterkeit auflöst.',i:'Schreibe einen Vergebungsbrief, der nur für dich ist.',hz:528}]},
+{id:'becken',n:'Becken, Blase & Unterleib',s:'Becken',k:'',c:'#c4453c',x:[
+{n:'Blasenentzündung',t:'Angestaute Wut („angepisst sein“), Kränkung in Beziehungen, verletzte Grenzen, Scham, Angst',d:'Eine Blasenentzündung brennt, so wie angestaute Wut brennt. Oft geht ihr eine Kränkung in einer Beziehung voraus, ein Moment, in dem deine Grenzen übergangen wurden. Auch Scham und Angst können sich hier festsetzen. Dein Körper zeigt dir, wo du dich schützen möchtest.',q:['Wer oder was hat zuletzt meine Grenzen verletzt?','Worüber bin ich wütend, ohne es zu zeigen?'],a:'Meine Grenzen sind wichtig. Ich darf wütend sein und mich schützen.',u:'Lege eine Wärmflasche auf den Unterbauch. Atme in die Wärme und sag innerlich: „Bis hierhin und nicht weiter.“ Spüre, wie sich das im Becken anfühlt.',i:'Formuliere eine Grenze, die du in einer Beziehung klar setzen möchtest.',hz:396,w:'Eine Blasenentzündung mit Fieber, Flankenschmerzen oder Blut im Urin, oder eine, die immer wiederkommt, gehört zum Arzt.'},
+{n:'Reizblase',t:'Druck, Anspannung, nicht loslassen können',d:'Eine gereizte Blase meldet ständig Druck. Vielleicht stehst du selbst dauerhaft unter Druck und kannst innerlich nicht loslassen. Dein Körper wünscht sich Entspannung im Becken.',q:['Wo stehe ich gerade unter Druck?','Was dürfte ich loslassen?'],a:'Ich entspanne mich. Ich lasse los, sicher und in Ruhe.',u:'Setze dich bequem, atme tief in den Bauch und lass beim Ausatmen bewusst den Beckenboden weich werden. Zehn Atemzüge.',i:'Streiche heute einen Punkt, der dich nur unter Druck setzt.',hz:417},
+{n:'Unterleibs- und Menstruationsbeschwerden',t:'Schuld und Scham rund um Weiblichkeit oder Sexualität, sich nicht annehmen',d:'Der Unterleib ist der Raum der Weiblichkeit und Schöpferkraft. Beschwerden können zeigen, wo alte Scham oder Schuld rund um deinen Körper oder deine Sexualität sitzt. Er wünscht sich, angenommen zu werden, genau so, wie er ist.',q:['Was habe ich über Weiblichkeit oder Sexualität gelernt?','Wo schäme ich mich für meinen Körper?'],a:'Ich liebe und ehre meinen Körper und meine Weiblichkeit.',u:'Lege beide Hände wie eine Schale unter den Bauchnabel. Atme in diese Schale und schicke ihr Wärme und ein liebevolles Danke.',i:'Gönn dir in den Tagen der Menstruation bewusst mehr Ruhe.',hz:417},
+{n:'Infektionen im Intimbereich',t:'Scham, Schuldgefühle, Grenzen in Nähe und Sexualität',d:'Der Intimbereich ist der verletzlichste Ort unserer Grenzen. Infektionen können auf Scham, Schuldgefühle oder überschrittene Grenzen in Nähe und Sexualität hinweisen. Du darfst entscheiden, wem du dich öffnest.',q:['Wo habe ich in Nähe oder Sexualität meine Grenzen übergangen?','Wofür schäme ich mich, das gar keine Scham verdient?'],a:'Ich entscheide über meinen Körper. Ich bin rein und wertvoll.',u:'Lege eine Hand auf den Unterbauch und eine aufs Herz. Verbinde beides mit einigen ruhigen Atemzügen.',i:'Schreibe deine Grenzen in Nähe und Sexualität für dich auf.',hz:396},
+{n:'Prostata',t:'Druck rund um Männlichkeit, Leistung, Alter',d:'Die Prostata steht für männliche Kraft. Beschwerden können auf Druck rund um Leistung, Männlichkeit oder das Älterwerden hinweisen. Stärke darf auch weich und gelassen sein.',q:['Wo setze ich mich unter Leistungsdruck?','Was bedeutet für mich Stärke im Älterwerden?'],a:'Ich bin kraftvoll und gelassen, in jedem Alter.',u:'Atme tief in das Becken, lass beim Ausatmen den Beckenboden weich werden. Zehn ruhige Atemzüge.',i:'Erlaube dir heute, nichts beweisen zu müssen.',hz:417,w:'Probleme beim Wasserlassen bitte ärztlich abklären lassen.'},
+{n:'Hüfte',t:'Angst vor großen Entscheidungen, nicht vorwärtsgehen können',d:'Die Hüfte bringt uns in Bewegung. Wenn sie schmerzt, steht vielleicht ein großer Schritt an, vor dem du zögerst. Dein Körper fragt, was dich zurückhält.',q:['Vor welchem großen Schritt zögere ich?','Was wäre der kleinste erste Schritt?'],a:'Ich gehe vorwärts mit Vertrauen. Jeder Schritt trägt mich.',u:'Kreise im Stehen langsam die Hüften, erst in die eine, dann in die andere Richtung. Spüre die Beweglichkeit.',i:'Tu heute einen ganz kleinen Schritt in Richtung deiner Entscheidung.',hz:396}]},
+{id:'haut',n:'Haut',s:'Haut',k:'Grenze zwischen innen und außen',c:'#9c6b4e',x:[
+{n:'Ekzeme, Neurodermitis',t:'Abgrenzung, Nähe und Distanz, „dünnhäutig sein“',d:'Die Haut ist unsere Grenze zur Welt. Wenn sie gereizt ist, fühlst du dich vielleicht dünnhäutig und schutzlos. Sie fragt: Wie viel Nähe tut dir gut, und wo brauchst du Abstand?',q:['Wo fühle ich mich gerade schutzlos?','Wie viel Nähe tut mir wirklich gut?'],a:'Ich bin geschützt. Ich wähle, wen ich an mich heranlasse.',u:'Stell dir eine goldene Hülle aus Licht um deinen Körper vor, eine Armlänge weit. Atme in diesen Raum, der nur dir gehört.',i:'Plane bewusst Zeit allein ein, um dich zu sammeln.',hz:528},
+{n:'Akne',t:'Selbstablehnung, sich nicht zeigen wollen',d:'Akne zeigt sich im Gesicht, dort, wo wir gesehen werden. Sie kann mit dem Gefühl verbunden sein, nicht schön oder nicht richtig zu sein. Sie lädt dich ein, dich selbst freundlicher anzuschauen.',q:['Was mag ich an mir nicht?','Wie würde ich mich ansehen, wenn ich mich liebte?'],a:'Ich nehme mich an. Ich darf mich zeigen, wie ich bin.',u:'Schau dir eine Minute lang in die Augen im Spiegel und sag: „Ich sehe dich. Du bist gut so.“',i:'Schreibe drei Dinge auf, die du an dir schätzt.',hz:639},
+{n:'Juckreiz',t:'Ungeduld, unerfüllte Sehnsucht, etwas „juckt“ dich',d:'Juckreiz macht unruhig. Vielleicht juckt es dich, endlich etwas zu verändern, oder eine Sehnsucht bleibt unerfüllt. Etwas in dir will Aufmerksamkeit.',q:['Was juckt mich gerade wirklich?','Welche Sehnsucht trage ich in mir?'],a:'Ich achte auf meine Wünsche und gehe ihnen in Ruhe nach.',u:'Lege kühle Hände auf die juckende Stelle und atme ruhig. Spüre, was hinter der Unruhe liegt.',i:'Notiere einen Herzenswunsch und einen ersten kleinen Schritt dorthin.',hz:432},
+{n:'Schuppenflechte',t:'Ein Schutzpanzer, Angst vor Verletzung',d:'Schuppenflechte kann wie ein Panzer wirken, der vor Verletzung schützt. Dahinter liegt oft eine alte Erfahrung, verletzt worden zu sein. Du darfst langsam erfahren, dass Weichheit sicher sein kann.',q:['Wovor schütze ich mich mit meinem Panzer?','Wo darf ich mich ein wenig weicher zeigen?'],a:'Ich bin sicher, auch wenn ich weich bin.',u:'Creme die Haut langsam und liebevoll ein und sprich innerlich: „Ich sorge für dich.“',i:'Zeige einem vertrauten Menschen heute eine verletzliche Seite.',hz:528},
+{n:'Allergien',t:'Abwehr gegen etwas oder jemanden, die eigene Kraft nicht leben',d:'Bei einer Allergie wehrt sich der Körper gegen etwas eigentlich Harmloses. Seelisch kann das eine Abwehr gegen etwas oder jemanden zeigen, die nicht direkt gelebt wird. Manchmal ist es auch eigene Kraft, die keinen Ausdruck findet.',q:['Gegen wen oder was wehre ich mich innerlich?','Wo lebe ich meine eigene Kraft nicht?'],a:'Ich lebe meine Kraft. Ich bin in Frieden mit meiner Umgebung.',u:'Atme tief ein und spüre beim Ausatmen deine Kraft im Bauch. Sag laut: „Ich bin stark.“',i:'Sprich eine Abneigung offen an, statt sie zu schlucken.',hz:396}]},
+{id:'gelenke',n:'Gelenke & Gliedmaßen',s:'Gelenke',k:'Bewegung und Lebensweg',c:'#6f7a8f',x:[
+{n:'Knie',t:'Stolz, sich nicht beugen können, Angst vor Unterordnung',d:'Die Knie lassen uns beugen. Wenn sie schmerzen, fällt es vielleicht gerade schwer, nachzugeben oder sich einzufügen. Manchmal ist auch Angst da, sich unterzuordnen und dabei zu verlieren.',q:['Wo kann ich gerade nicht nachgeben?','Was hätte ich davon, ein wenig flexibler zu sein?'],a:'Ich bin flexibel und bleibe mir dabei treu.',u:'Gehe im Stehen langsam in eine leichte Kniebeuge und wieder hoch, zehnmal, ganz achtsam.',i:'Gib in einer kleinen Sache heute bewusst nach.',hz:396},
+{n:'Füße',t:'Erdung, der eigene Lebensweg, Angst vor der Zukunft',d:'Die Füße tragen uns auf unserem Weg. Beschwerden können zeigen, dass dir die Erdung fehlt oder du unsicher bist, wohin dein Weg führt. Sie wünschen sich festen Boden.',q:['Gehe ich gerade meinen eigenen Weg?','Was macht mir an der Zukunft Angst?'],a:'Ich bin geerdet. Mein Weg entfaltet sich Schritt für Schritt.',u:'Geh ein paar Minuten barfuß, am besten auf Gras oder Erde. Spüre jeden Schritt.',i:'Massiere abends deine Füße mit etwas Öl.',hz:174},
+{n:'Hände',t:'Zupacken oder Loslassen, Dinge selbst in die Hand nehmen',d:'Mit den Händen packen wir zu und lassen los. Beschwerden können fragen, ob du gerade zu viel festhältst oder dich nicht traust, etwas in die Hand zu nehmen.',q:['Was möchte ich selbst in die Hand nehmen?','Was dürfte ich aus der Hand geben?'],a:'Ich nehme mein Leben in die Hand und lasse los, was nicht meins ist.',u:'Ball die Hände beim Einatmen fest zu Fäusten, öffne sie beim Ausatmen weit. Zehnmal.',i:'Beginne heute eine Sache, die du schon lange vorhast.',hz:417},
+{n:'Arme',t:'Das Leben umarmen können, Handlungsfähigkeit',d:'Mit den Armen umarmen wir, greifen und handeln. Beschwerden können zeigen, dass es gerade schwerfällt, das Leben anzunehmen oder aktiv zu werden.',q:['Was fällt mir schwer, anzunehmen?','Wo fühle ich mich handlungsunfähig?'],a:'Ich umarme das Leben. Ich bin handlungsfähig.',u:'Breite die Arme weit aus, atme ein, und umarme dich beim Ausatmen selbst. Halte die Umarmung drei Atemzüge.',i:'Umarme heute bewusst einen Menschen, der dir guttut.',hz:639},
+{n:'Steife Gelenke, Arthrose',t:'Starrheit, Kritik, Verbitterung',d:'Steife Gelenke erzählen von Starrheit. Vielleicht urteilst du streng, über dich oder andere, oder hältst an festen Meinungen fest. Bewegung beginnt oft im Denken.',q:['Wo bin ich starr in meinen Ansichten?','Wen kritisiere ich oft, auch mich selbst?'],a:'Ich bin beweglich in Körper und Geist.',u:'Bewege jedes Gelenk einmal sanft im Kreis, von den Fingern bis zu den Zehen. Ganz langsam, ohne Schmerz.',i:'Ersetze heute eine Kritik durch eine Anerkennung.',hz:174},
+{n:'Kribbeln oder Taubheit in den Gliedmaßen',t:'Rückzug, Gefühle nicht spüren wollen',d:'Wenn Arme oder Beine kribbeln oder taub werden, zieht sich das Spüren ein Stück zurück. Seelisch kann das ein Rückzug sein, ein Schutz vor Gefühlen, die zu viel sind.',q:['Welches Gefühl möchte ich gerade nicht spüren?','Wo habe ich mich zurückgezogen?'],a:'Ich spüre mich. Ich bin ganz in meinem Körper zu Hause.',u:'Klopfe mit lockeren Händen sanft die Arme und Beine ab, von oben nach unten. Spüre, wie das Leben zurückkommt.',i:'Bewege dich heute bewusst, z. B. ein Spaziergang.',hz:285,w:'Plötzliches Kribbeln oder Taubheit auf einer Körperseite: sofort 112.'}]},
+{id:'ganz',n:'Der ganze Körper',s:'Ganzer Körper',k:'Gesamtes Energiesystem',c:'#a3874a',x:[
+{n:'Allgemeine Taubheit, sich nicht spüren',t:'Schutzreaktion nach Überwältigung (Erstarren); auch aus der Traumaforschung gut bekannt',d:'Wenn etwas zu viel war, kann der Körper erstarren und das Spüren abschalten. Das ist eine kluge Schutzreaktion, keine Schwäche. Das Spüren darf langsam und sanft zurückkommen, in deinem Tempo.',q:['Wann habe ich angefangen, mich weniger zu spüren?','Was hilft mir, mich sicher zu fühlen?'],a:'Ich bin jetzt sicher. Ich darf mich langsam wieder spüren.',u:'Spüre deine Füße am Boden, dann deinen Rücken an der Lehne. Benenne innerlich drei Dinge, die du gerade körperlich spürst.',i:'Versuche deinen Körper zu spüren, dort wo die Haut die Luft berührt. Setze dich hin oder stelle dich auf. Schließe die Augen. Beginne nun mit dem höchsten Punkt deines Kopfes. Denke an diesen Punkt oder stelle ihn dir vor. Spüre hinein. Nun gehe im gleichen Prinzip deinen Körper weiter hinunter und spüre jedes einzelne Körperteil. Weiter mit der Stirn … denke an deine Stirn, spüre sie. Jedes einzelne Auge, deine Ohren, Nase, Nasenflügel, die Atmung durch jedes einzelne deiner beiden Nasenlöcher. Weiter mit deinen Lippen, deinen Backen.\n\nWeiter mit deinem Hals, zunächst dein Nacken, deine Kehle. Spüre weiter mit deinem Schlüsselbein, deine linke Schulter und Arm bis zu jeder einzelnen Fingerspitze. Danach gehe zum anderen Arm. Folge deiner Wirbelsäule bis zum Steiß, deine Brust über deinen Bauch bis in dein Becken. Dein Gesäß, deine Oberschenkel, Knie bis zu deinen Fußspitzen.\n\nLass dir dabei Zeit, erzwinge nichts. Sei liebevoll mit deinem Körper. Du darfst einfach sein.',hz:174},
+{n:'Erschöpfung',t:'Dauerhaft über die eigenen Grenzen gehen, innerer Widerstand, Sinnverlust',d:'Erschöpfung entsteht, wenn du lange mehr gibst, als du auftankst. Oft gehst du über deine Grenzen oder machst Dinge, die sich nicht mehr sinnvoll anfühlen. Dein Körper zieht die Notbremse, damit du zu dir zurückfindest.',q:['Wo gehe ich ständig über meine Grenzen?','Was gibt mir wirklich Sinn und Kraft?'],a:'Ich achte meine Grenzen. Ich darf auftanken.',u:'Lege dich zehn Minuten hin, Beine hochgelegt, Augen zu. Nichts tun ist jetzt deine Aufgabe.',i:'Schreibe auf, was dir Energie raubt und was dir Energie schenkt.',hz:285,w:'Erschöpfung, die über Wochen anhält, bitte ärztlich abklären (z. B. Blutbild, Schilddrüse, Eisen).'},
+{n:'Infektanfälligkeit',t:'Schwache Abgrenzung, zu viel Fremdes hereinlassen',d:'Wer ständig krank wird, lässt vielleicht zu viel Fremdes herein: Erwartungen, Stimmungen, Probleme anderer. Dein Immunsystem bittet dich, deine Grenzen zu stärken.',q:['Wessen Probleme trage ich mit mir herum?','Wo fällt es mir schwer, Nein zu sagen?'],a:'Ich schütze meine Energie. Ich lasse nur herein, was mir guttut.',u:'Stell dir vor dem Aufstehen eine schützende Lichthülle um dich vor. Atme dreimal in diesen Schutz.',i:'Sag diese Woche bewusst einmal Nein.',hz:528},
+{n:'Entzündungen allgemein',t:'Wut, „entflammte“ Gefühle',d:'Entzündung heißt Feuer im Körper. Seelisch kann das Wut sein oder Gefühle, die „entflammt“ sind und keinen Ausdruck finden. Das Feuer möchte gesehen werden.',q:['Was bringt mich gerade zum Kochen?','Wie kann meine Wut einen gesunden Ausdruck finden?'],a:'Ich darf meine Gefühle zeigen. Mein inneres Feuer findet Ruhe.',u:'Atme kühl durch den leicht geöffneten Mund ein und langsam durch die Nase aus. Zehn Atemzüge.',i:'Bewege deine Wut: zügig gehen, tanzen, schreiben.',hz:432},
+{n:'Übergewicht',t:'Schutz, ein Polster gegen Verletzung',d:'Diese Deutung meint keine Wertung. Manchmal schafft sich der Körper ein Polster, wenn sich die Welt unsicher anfühlt. Die Frage ist nicht, was falsch ist, sondern wovor du dich schützen möchtest.',q:['Wovor möchte ich mich schützen?','Was würde mir Sicherheit geben, auch ohne Polster?'],a:'Ich bin sicher und wertvoll, in jedem Körper.',u:'Lege die Hände auf den Körper, wo es sich gut anfühlt, und sage: „Danke, dass du mich schützt.“',i:'Tu deinem Körper heute etwas Gutes, aus Liebe, nicht aus Druck.',hz:396}]}
+];
+const slug=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const ALL=[];R.forEach(r=>r.x.forEach(x=>{x.id=slug(x.n);x.r=r;ALL.push(x)}));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+let cur=null,curC=null;
+const EMO=[{id:'streit',n:'Regeneration nach Streit',s:'Nach Streit',c:'#c98aa0',t:'Wieder bei dir ankommen, Augen und Herz beruhigen',hz:285,au:'augen-tibet-285',
+ d:'Nach einem Streit ist dein Nervensystem noch im Alarm. Das Herz schlägt schneller, der Atem ist flach, die Gedanken kreisen. Wenn du viel geweint hast, sind deine Augen gereizt, geschwollen und müde. Tränen sind nichts Schlechtes: Sie spülen Anspannung aus dem Körper. Jetzt darfst du dich zuerst um dich kümmern, bevor du über den Streit nachdenkst.',
+ q:['Was brauche ich jetzt gerade, ganz konkret?','Welches Gefühl liegt unter meinem Ärger oder meiner Traurigkeit?','Was davon gehört zu mir, und was darf ich beim anderen lassen?','Was möchte ich sagen, wenn ich wieder ruhig bin?'],
+ a:'Ich darf fühlen, was ich fühle. Ich komme zur Ruhe und finde zu mir zurück.',
+ u:'Augen-Ruhe in 5 Minuten: Lege dich hin oder lehne dich bequem zurück und starte den Klang. Lege ein kühles, feuchtes Tuch oder zwei gekühlte Löffel sanft auf die geschlossenen Augen. Reibe danach die Handflächen warm und lege sie wie kleine Schalen über die Augen, ohne Druck. Atme dabei 4 Sekunden ein und 6 Sekunden aus. Trink danach ein großes Glas Wasser.',
+ i:'Gib dir nach einem Streit mindestens 20 Minuten, bevor du weiter sprichst. So lange braucht dein Körper, um aus dem Alarm herauszufinden.\n\nSchreib auf, was du fühlst, ohne es zu bewerten. Erst danach überlegst du, was du sagen möchtest.\n\nBewegung hilft beim Abbau: ein kurzer Spaziergang, die Arme ausschütteln, tief seufzen.',
+ w:'Wenn deine Augen stark schmerzen, sehr rot bleiben, du verschwommen siehst oder die Schwellung nach einem Tag nicht zurückgeht, lass das bitte ärztlich anschauen.'}];
+/* Gefühle auf der Figur: [id, Name, Farbe, Ort, x, y, Beschriftung l/r, Höhe der Beschriftung] und Texte */
+const GF=[
+{id:'scham',n:'Scham',c:'#e58f86',o:'Gesicht und Wangen',x:368,y:178,sd:'r',ly:170,k:'Wenn du dich am liebsten unsichtbar machen würdest',
+ s:'Dein Gesicht wird heiß, die Wangen glühen. Der Blick geht nach unten, die Schultern ziehen sich zusammen, du möchtest kleiner werden.',
+ e:'Dahinter steht Scham: das Gefühl, falsch zu sein oder bloßgestellt zu werden. Sie entsteht oft dort, wo du früher beschämt oder nicht angenommen wurdest. Eigentlich will Scham dich schützen und dafür sorgen, dass du dazugehörst.',
+ r:'Versteck dich nicht vor dir selbst. Richte dich langsam auf, heb den Blick ein wenig und atme aus. Erinnere dich: Vielleicht hast du etwas getan, das nicht gut war, aber du bist nicht falsch. Erzähl es einem Menschen, dem du vertraust. Scham wird kleiner, wenn sie gesehen wird.',
+ u:['Hände an die Wangen','Leg beide Hände warm an deine Wangen, so wie du das Gesicht eines Kindes halten würdest. Atme ruhig ein und lang aus. Sag leise: „Ich bin okay, so wie ich bin.“ Bleib eine Minute so. Dann richte dich auf, nimm die Schultern sanft nach hinten und schau drei Atemzüge lang geradeaus.'],
+ a:'Ich bin richtig, so wie ich bin. Ich darf gesehen werden.'},
+{id:'hass',n:'Hass',c:'#c2415e',o:'Kiefer und Mund',x:342,y:246,sd:'l',ly:236,k:'Wenn eine tiefe Verletzung hart geworden ist',
+ s:'Der Kiefer ist fest, die Zähne sind aufeinandergebissen. Im Mund schmeckt es bitter, im Bauch fühlt es sich hart und kalt an.',
+ e:'Dahinter steht Hass. Meist ist er eine sehr tiefe Verletzung, die lange keinen Platz bekommen hat. Hass entsteht oft aus Ohnmacht: Wo du dich nicht wehren konntest, hält er dich an dem fest, was dir angetan wurde.',
+ r:'Handle nicht aus dem Hass heraus: keine Nachricht, kein Wort, keine Entscheidung. Erlaube dir das Gefühl in deinem Inneren, ohne es auszuleben. Frag dich: Welche Verletzung liegt darunter? Hass löst sich nicht durch Unterdrücken, sondern wenn die Wunde darunter gesehen und versorgt wird.',
+ u:['Kiefer lösen und aufschreiben','Öffne den Mund ein wenig und lass den Unterkiefer locker hängen. Massiere mit den Fingerspitzen in kleinen Kreisen die Muskeln vor den Ohren. Atme fünfmal mit einem hörbaren „Haaa“ durch den Mund aus. Schreib danach alles auf, was du fühlst, ohne dich zu zensieren. Lies es nicht noch einmal, zerreiß das Blatt und wirf es weg.'],
+ a:'Ich sehe meine Verletzung. Ich muss nicht festhalten, um mich zu schützen.'},
+{id:'trauer',n:'Trauer',c:'#5f95d6',o:'Kehle, Augen und Brust',x:368,y:306,sd:'l',ly:306,k:'Wenn etwas fehlt, das dir wichtig war',
+ s:'Ein Kloß sitzt im Hals, die Augen brennen, die Brust ist schwer und eng. Der Atem stockt, als würde etwas festhängen.',
+ e:'Dahinter steht Trauer. Sie zeigt dir, dass du etwas verloren hast, das dir wichtig war: einen Menschen, eine Hoffnung, ein Stück von dir. Trauer ist Liebe, die gerade keinen Ort hat.',
+ r:'Lass die Tränen kommen, wenn sie kommen wollen. Halte nichts fest, es muss nicht schnell vorbei sein. Such dir einen geschützten Ort und nimm dir Zeit. Trauer braucht keinen Plan, sondern Raum, Wärme und manchmal einen Menschen, der einfach da ist.',
+ u:['Summen für die Kehle','Leg eine Hand auf deine Kehle und die andere auf dein Brustbein. Atme durch die Nase ein und summe beim Ausatmen ein tiefes „Mmmm“, so lange es angenehm ist. Spür, wie die Schwingung den Hals weich macht. Wiederhole das zehnmal. Wenn Tränen kommen, lass sie fließen.'],
+ a:'Ich darf traurig sein. Meine Tränen ehren, was mir wichtig war.'},
+{id:'schuld',n:'Schuld',c:'#9aa3b8',o:'Schultern und Nacken',x:292,y:338,sd:'l',ly:380,k:'Wenn du eine Last mit dir herumträgst',
+ s:'Auf deinen Schultern liegt eine Last. Der Nacken ist fest, du ziehst den Kopf ein, der Rücken wird rund und müde.',
+ e:'Dahinter steht Schuld. Sie meldet sich, wenn du glaubst, etwas falsch gemacht oder jemanden verletzt zu haben. Gesunde Schuld zeigt dir deine Werte. Oft trägst du aber auch Schuld, die gar nicht deine ist.',
+ r:'Frag dich ehrlich: Ist das wirklich meine Verantwortung? Wenn ja, entschuldige dich, mach es wieder gut, so weit es geht, und lass es dann los. Wenn nein, gib die Last innerlich zurück. Du musst nicht für alles und jeden geradestehen.',
+ u:['Die Last abgeben','Zieh beim Einatmen die Schultern hoch zu den Ohren, halte kurz und lass sie beim Ausatmen mit einem Seufzer fallen. Mach das fünfmal. Dann streich mit der rechten Hand über die linke Schulter den Arm hinunter, als würdest du etwas abstreifen, danach andersherum. Sag dabei: „Das ist nicht meins, ich gebe es zurück.“ Oder, wenn es deins war: „Ich habe daraus gelernt.“'],
+ a:'Ich übernehme Verantwortung für meins und lasse los, was nicht meins ist.'},
+{id:'freude',n:'Freude',c:'#f2cf4a',o:'Brust und ganzer Körper',x:368,y:388,sd:'r',ly:380,k:'Wenn du nah bei dir bist',
+ s:'Deine Brust wird weit und warm, es kribbelt im ganzen Körper. Du atmest tiefer, die Mundwinkel gehen nach oben, du fühlst dich leicht.',
+ e:'Das ist Freude. Sie zeigt dir, was dich nährt und was zu dir passt. Freude ist ein Kompass: Wo sie auftaucht, bist du nah bei dir.',
+ r:'Halte inne und nimm sie bewusst wahr, statt gleich weiterzumachen. Viele von uns haben gelernt, Freude klein zu halten. Du darfst sie ganz fühlen und auch zeigen. Je öfter du sie bewusst spürst, desto leichter findet sie dich wieder.',
+ u:['Freude speichern','Wenn du Freude spürst, halte 20 Sekunden inne. Leg eine Hand auf die Brust und atme tief hinein. Wo im Körper spürst du sie am stärksten? Welche Farbe hätte sie? Lass sie mit jedem Atemzug größer werden. Schreib abends drei Momente auf, die dich heute gefreut haben.'],
+ a:'Ich darf mich freuen. Freude ist mein natürlicher Zustand.'},
+{id:'liebe',n:'Liebe',c:'#ea78a2',o:'Herz',x:420,y:456,sd:'r',ly:462,k:'Wenn dein Herz sich öffnet',
+ s:'Um dein Herz wird es warm und weich. Die Brust öffnet sich, der Körper entspannt sich, du fühlst dich verbunden.',
+ e:'Das ist Liebe und Verbundenheit. Sie entsteht, wenn du dich sicher fühlst und gesehen wirst oder wenn du selbst jemanden mit offenem Herzen siehst. Sie beruhigt dein ganzes Nervensystem.',
+ r:'Lass sie fließen, auch zu dir selbst. Sag den Menschen, dass du sie liebst. Und wenn du merkst, dass du dein Herz schnell wieder verschließt, sei sanft mit dir: Es hat Gründe, vorsichtig zu sein.',
+ u:['Hände aufs Herz','Leg beide Hände übereinander auf dein Herz. Atme langsam, als würdest du direkt durch das Herz ein- und ausatmen. Denk an einen Menschen, ein Tier oder einen Ort, bei dem du dich geborgen fühlst. Spür die Wärme 2 Minuten lang. Dann schick diese Wärme zu dir selbst.'],
+ a:'Mein Herz ist offen. Ich gebe und empfange Liebe.'},
+{id:'angst',n:'Angst',c:'#9b86e0',o:'Magengrube',x:368,y:522,sd:'r',ly:540,k:'Wenn dein Körper auf Flucht schaltet',
+ s:'In der Magengrube wird es flau und kalt, der Bauch zieht sich zusammen. Das Herz rast, der Atem wird flach und schnell, die Hände sind kalt oder feucht.',
+ e:'Dahinter steht Angst. Sie will dich vor Gefahr schützen. Oft reagiert sie aber auf alte Erfahrungen und nicht auf das, was gerade wirklich passiert. Dein Körper schaltet auf Flucht, obwohl du sicher bist.',
+ r:'Erinnere dich: Ein Gefühl ist keine Tatsache. Komm ins Hier und Jetzt zurück. Stell die Füße fest auf den Boden und atme länger aus als ein. Erst wenn du ruhiger bist, prüfst du: Was ist wirklich gefährlich, und was ist nur die Angst?',
+ u:['5-4-3-2-1 und langer Atem','Benenne 5 Dinge, die du siehst, 4, die du hörst, 3, die du fühlst, 2, die du riechst, und 1, das du schmeckst. Atme dann 4 Sekunden ein und 8 Sekunden aus, zehnmal. Das lange Ausatmen zeigt deinem Körper: Ich bin sicher.'],
+ a:'Ich bin hier. Ich bin sicher. Ich atme.'},
+{id:'geborgen',n:'Geborgenheit',s2:'Geborgen',c:'#6fbf8f',o:'Bauch',x:368,y:612,sd:'l',ly:612,k:'Wenn du ganz zur Ruhe kommst',
+ s:'Dein Bauch wird weich und warm. Der Atem fließt tief und ruhig, die Schultern sinken, der ganze Körper wird schwer und entspannt.',
+ e:'Das ist Geborgenheit und innere Ruhe. Sie entsteht, wenn dein Nervensystem spürt: Ich bin sicher, ich muss nichts leisten. In diesem Zustand kann dein Körper sich erholen und heilen.',
+ r:'Genieße es, ohne gleich etwas tun zu müssen. Merk dir, was dich dorthin gebracht hat: ein Mensch, ein Ort, Musik, Natur. So findest du in unruhigen Zeiten bewusst dorthin zurück.',
+ u:['Bauchatmung','Leg dich hin und leg beide Hände auf deinen Bauch, unterhalb des Nabels. Atme so, dass sich der Bauch beim Einatmen hebt und beim Ausatmen senkt. Stell dir vor, du atmest in eine warme Schale. Bleib 3 Minuten so. Dieser Zustand ist jederzeit in dir.'],
+ a:'Ich bin geborgen in mir. Ich darf ruhen.'},
+{id:'wut',n:'Wut',c:'#e2553f',o:'Hände, Arme und Kiefer',x:582,y:690,sd:'r',ly:690,k:'Wenn eine Grenze überschritten wurde',
+ s:'Hitze steigt auf, von den Händen bis in den Kopf. Die Hände ballen sich zu Fäusten, die Arme werden kraftvoll, der Kiefer spannt sich an, das Herz schlägt schnell.',
+ e:'Dahinter steht Wut. Sie zeigt dir: Eine Grenze wurde überschritten, etwas ist ungerecht, oder dir wird etwas genommen. Wut ist Lebenskraft. Sie will dich schützen und etwas verändern.',
+ r:'Zähl innerlich bis zehn, bevor du sprichst oder handelst. Geh, wenn möglich, kurz aus der Situation. Lass die Energie zuerst über den Körper raus, ohne jemanden zu verletzen. Danach sag klar, was du brauchst, zum Beispiel: „Ich will das nicht.“ Wut, die gehört wird, wird zu Kraft.',
+ u:['Wut in Bewegung bringen','Ball die Fäuste ganz fest, spann die Arme an und atme dabei ein. Halte 5 Sekunden, dann öffne die Hände mit einem kräftigen Ausatmen. Mach das fünfmal. Danach schüttle Arme und Hände eine Minute lang kräftig aus oder drück mit aller Kraft gegen eine Wand. Zum Schluss stell dich hin und atme dreimal tief in den Bauch.'],
+ a:'Meine Wut zeigt mir meine Grenzen. Ich setze sie klar und ruhig.'},
+{id:'ohnmacht',n:'Ohnmacht',c:'#8fa07c',o:'Arme und Hände',x:154,y:690,sd:'l',ly:700,k:'Wenn du dich hilflos und gelähmt fühlst',
+ s:'Deine Arme und Hände werden schwer und kraftlos. Der Körper sackt zusammen, du fühlst dich wie gelähmt oder leer.',
+ e:'Dahinter steht Ohnmacht oder Hilflosigkeit. Sie taucht auf, wenn du das Gefühl hast, nichts tun zu können. Oft ist sie ein altes Echo aus einer Zeit, in der du wirklich klein und abhängig warst.',
+ r:'Fang ganz klein an. Frag dich: Was kann ich jetzt, in diesem Moment, tun, auch wenn es nur ein winziger Schritt ist? Jede kleine Handlung holt dich aus der Erstarrung. Du bist heute nicht mehr das Kind von damals.',
+ u:['Kraft in die Hände holen','Reib die Handflächen kräftig aneinander, bis sie warm werden. Drück dann die Hände vor der Brust 10 Sekunden lang fest gegeneinander, dreimal. Spür die Kraft in Armen und Händen. Dann nimm dir eine kleine Sache vor, die du sofort erledigen kannst, und tu sie.'],
+ a:'Ich habe Kraft. Ich kann jetzt einen Schritt gehen.'},
+{id:'unruhe',n:'Unruhe',c:'#e39a45',o:'Beine und Füße',x:330,y:880,sd:'l',ly:880,k:'Wenn du nicht stillsitzen kannst',
+ s:'Deine Beine kribbeln und wollen sich bewegen, die Füße wippen. Du kannst nicht stillsitzen, der Kopf ist voller Gedanken.',
+ e:'Dahinter steht innere Unruhe oder Nervosität. Oft ist es eine leise Form von Angst oder ein Fluchtimpuls: Dein Körper möchte weg aus einer Situation, die zu viel ist, oder es hat sich Energie gestaut.',
+ r:'Unterdrück die Bewegung nicht, gib ihr eine Richtung. Steh auf und geh ein paar Schritte, bewusst und langsam. Frag dich dann: Wovor möchte ich gerade weglaufen? Was brauche ich, damit ich bleiben kann?',
+ u:['Erden über die Füße','Stell dich hin, wenn möglich barfuß. Verlagere das Gewicht langsam von links nach rechts und von den Zehen zu den Fersen. Stampfe dann zehnmal kräftig auf. Stell dir vor, aus deinen Fußsohlen wachsen Wurzeln tief in die Erde. Atme dabei ruhig und lang aus, 2 Minuten lang.'],
+ a:'Ich bin geerdet. Ich darf hier sein und bleiben.'}];
+const DARF=n=>`Halte kurz inne. Sag innerlich: „Da ist ${n}.“ Spür hin: Wo genau sitzt das Gefühl? Wie groß ist es, ist es warm oder kalt, fest oder beweglich? Atme sanft dorthin, ohne etwas verändern zu wollen. Sag dann: „Du darfst da sein. Ich schau dich an.“ Ein Gefühl, das gesehen wird, muss nicht lauter werden.`;
+
+/* Chakren als Zusatz: Farbe, Lotusblätter, inneres Zeichen, zugehörige Körperbereiche */
+const C=[
+{id:'krone',n:'Kronenchakra',sk:'Sahasrara',fb:'Violett',c:'#9b59c6',p:20,f:'dot',t:'Verbindung zum großen Ganzen, Vertrauen, Sinn',hz:963,r:['kopf']},
+{id:'stirn',n:'Stirnchakra',sk:'Ajna',fb:'Indigo',c:'#4b55c4',p:2,f:'tri',t:'Intuition, Klarheit, innere Wahrnehmung',hz:852,r:['kopf']},
+{id:'kehle',n:'Kehlchakra',sk:'Vishuddha',fb:'Blau',c:'#2b8fd6',p:16,f:'tri',t:'Ausdruck, Wahrheit, die eigene Stimme',hz:741,r:['kehle']},
+{id:'herz',n:'Herzchakra',sk:'Anahata',fb:'Grün',c:'#3aa35a',p:12,f:'star',t:'Liebe, Mitgefühl, Verbindung',hz:639,r:['herz']},
+{id:'solar',n:'Solarplexuschakra',sk:'Manipura',fb:'Gelb',c:'#e9b820',p:10,f:'tri',t:'Selbstwert, Willenskraft, Bauchgefühl',hz:528,r:['bauch']},
+{id:'sakral',n:'Sakralchakra',sk:'Svadhisthana',fb:'Orange',c:'#ee7d22',p:6,f:'moon',t:'Lebensfreude, Gefühle, Sinnlichkeit, Weiblichkeit',hz:417,r:['becken']},
+{id:'wurzel',n:'Wurzelchakra',sk:'Muladhara',fb:'Rot',c:'#d22f3c',p:4,f:'sq',t:'Sicherheit, Erdung, Urvertrauen',hz:396,r:['becken']}];
+const chOf=r=>C.filter(c=>c.r.includes(r.id));
+/* Mudras zu den Chakren (Handhaltung nach der Vorlage „Chakra Mudras & Mantras“), Bilder in Mudras/<id>.jpg */
+const MU={
+krone:{how:'Halte die Hände vor dem Bauch und verschränke die Finger. Nur die kleinen Finger zeigen gestreckt nach oben und berühren sich an den Spitzen.',ton:'OM',sing:'Lang A-A-A-U-U-M'},
+stirn:{how:'Halte die Hände vor dem unteren Teil der Brust. Die Mittelfinger sind gestreckt und berühren sich an den Spitzen, die übrigen Finger sind im ersten Gelenk gebeugt und berühren sich oben.',ton:'OM',sing:'Lang A-A-A-U-U-M'},
+kehle:{how:'Halte die Hände vor dem Bauch und verschränke die Finger nach innen. Die Daumenspitzen berühren sich und bilden einen kleinen Kreis. Richte deine Aufmerksamkeit auf die Kehle.',ton:'HAM',sing:'Lang H-A-A-A-M'},
+herz:{how:'Rechte Hand: Zeigefinger und Daumen berühren sich vor der Mitte der Brust, auf Höhe des Herzens. Die linke Hand formt dieselbe Mudra und ruht auf dem linken Knie.',ton:'YAM',sing:'Lang Y-A-A-A-M'},
+solar:{how:'Lege die Handflächen aneinander und halte die Hände vor dem Bauch. Die Finger sind gestreckt und zeigen vom Körper weg, die Daumen sind überkreuzt.',ton:'RAM',sing:'Lang R-A-A-A-M'},
+sakral:{how:'Lege die Hände mit den Handflächen nach oben in den Schoß, die rechte Hand ruht auf der linken. Die Daumenspitzen berühren sich sanft.',ton:'VAM',sing:'Lang V-A-A-A-M'},
+wurzel:{how:'Daumen und Zeigefinger berühren sich an den Spitzen. Setz dich im Schneidersitz oder Lotussitz hin und lege die Hände so auf die Knie.',ton:'LAM',sing:'Lang L-A-A-A-M'}};
+const MUDRA_TIPP='Halte die Mudra 3 bis 5 Minuten, atme ruhig und singe oder summe dabei die Keimsilbe. Wunderbar zusammen mit dem Klang.';
+function sym(c,cx,cy,r){
+  let s='';const n=c.p;
+  if(n===2)s+=`<path d="M${cx-r*.6} ${cy} Q${cx-r*1.5} ${cy-r*.9} ${cx-r*1.6} ${cy} Q${cx-r*1.5} ${cy+r*.9} ${cx-r*.6} ${cy}Z M${cx+r*.6} ${cy} Q${cx+r*1.5} ${cy-r*.9} ${cx+r*1.6} ${cy} Q${cx+r*1.5} ${cy+r*.9} ${cx+r*.6} ${cy}Z" fill="${c.c}"/>`;
+  else for(let i=0;i<n;i++){const a=i*2*Math.PI/n-Math.PI/2,px=(cx+Math.cos(a)*r*.86).toFixed(1),py=(cy+Math.sin(a)*r*.86).toFixed(1);s+=`<ellipse cx="${px}" cy="${py}" rx="${Math.min(r*.42,r*2.6/n).toFixed(1)}" ry="${(r*.3).toFixed(1)}" transform="rotate(${(a*180/Math.PI+90).toFixed(1)} ${px} ${py})" fill="${c.c}"/>`}
+  s+=`<circle cx="${cx}" cy="${cy}" r="${r*.72}" fill="${c.c}" stroke="#fff6dc" stroke-width="${r*.08}"/>`;
+  const k=r*.45,L='#fff6dc';
+  if(c.f==='tri')s+=`<path d="M${cx-k} ${cy-k*.55} L${cx+k} ${cy-k*.55} L${cx} ${cy+k*.85}Z" fill="none" stroke="${L}" stroke-width="${r*.09}"/>`;
+  if(c.f==='star')s+=`<path d="M${cx-k} ${cy-k*.55} L${cx+k} ${cy-k*.55} L${cx} ${cy+k*.85}Z M${cx-k} ${cy+k*.55} L${cx+k} ${cy+k*.55} L${cx} ${cy-k*.85}Z" fill="none" stroke="${L}" stroke-width="${r*.08}"/>`;
+  if(c.f==='sq')s+=`<rect x="${cx-k*.75}" y="${cy-k*.75}" width="${k*1.5}" height="${k*1.5}" fill="none" stroke="${L}" stroke-width="${r*.09}"/>`;
+  if(c.f==='moon')s+=`<path d="M${cx-k*.8} ${cy-k*.3} A${k*.85} ${k*.85} 0 0 0 ${cx+k*.8} ${cy-k*.3} A${k*1.1} ${k*1.1} 0 0 1 ${cx-k*.8} ${cy-k*.3}Z" fill="${L}"/>`;
+  if(c.f==='dot')s+=`<circle cx="${cx}" cy="${cy}" r="${k*.45}" fill="${L}"/>`;
+  return s;
+}
+const icon=(c,px)=>`<svg class="ico" width="${px}" height="${px}" viewBox="-20 -20 40 40" aria-hidden="true">${sym(c,0,0,c.p===2?9.5:12)}</svg>`;
+const ctag=c=>`<button class="ctag" data-c="${c.id}" style="--cc:${c.c}">${icon(c,26)}<span>${c.n}</span></button>`;
+
+/* Bild: Silhouette (736 × 1313) mit goldener Aura nach dem Aura-Bild */
+const HX=368,HY=395;
+let aura='';{let s=9;const rnd=()=>(s=s*16807%2147483647)/2147483647;const G='#f3c66e';
+  const P=(d,w,o)=>aura+=`<path d="${d}" fill="none" stroke="${G}" stroke-width="${w}" opacity="${o}"/>`;
+  for(let i=0;i<24;i++){const k=.35+i*.045+rnd()*.03,w=(.6+rnd()*.9).toFixed(2),o=(.12+rnd()*.32).toFixed(2),t=rnd()*.25;
+    for(const m of [1,-1]){
+      P(`M${HX} ${HY} C${HX+m*80*k} ${HY-(620+t*200)*k} ${HX+m*860*k} ${HY-(520-t*150)*k} ${HX+m*720*k} ${HY+30*k} S${HX+m*140*k} ${HY+150*k} ${HX} ${HY}`,w,o);
+      P(`M${HX} ${HY} C${HX+m*90*k} ${HY+(760+t*200)*k} ${HX+m*900*k} ${HY+(700-t*150)*k} ${HX+m*740*k} ${HY+120*k} S${HX+m*150*k} ${HY+20*k} ${HX} ${HY}`,w*.9,o*.9);
+    }}
+  for(let i=0;i<14;i++){const k=.5+i*.11,o=(.25+rnd()*.4).toFixed(2);for(const m of [1,-1])P(`M${HX} ${HY} C${HX+m*40*k} ${HY-200*k} ${HX+m*150*k} ${90-40*k} ${HX+m*12*k} ${40}`,.9,o)}
+  aura+=`<line x1="${HX}" y1="-40" x2="${HX}" y2="1340" stroke="url(#beam)" stroke-width="3"/>`;
+  for(let i=0;i<220;i++){const x=-320+rnd()*1380,y=rnd()*1313,r=rnd()<.08?2.6+rnd()*2:.6+rnd()*1.6;aura+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#ffd77f" opacity="${(.25+rnd()*.75).toFixed(2)}"/>`}
+  for(const [x,y,r] of [[HX,86,10],[HX,HY,16]])aura+=`<circle cx="${x}" cy="${y}" r="${r*4}" fill="url(#glow)"/><circle cx="${x}" cy="${y}" r="${r*.6}" fill="#fff4d6"/>`;
+}
+/* [Bereich, x, y, Beschriftung links/rechts, Höhe der Beschriftung] */
+const HS=[['kopf',368,205,'r',205,'Kopf'],['kehle',368,292,'l',270,'Kehle'],['ruecken',452,338,'r',325,'Rücken'],['ruecken',284,338,'l',355,'Schultern'],['herz',368,420,'l',440,'Herz'],['bauch',368,520,'r',520,'Bauch'],['haut',204,585,'l',565,'Haut'],['becken',368,640,'l',680,'Becken'],['gelenke',410,870,'r',870,'Gelenke'],['gelenke',330,870,'l',870,'Knie'],['ganz',590,1040,'r',1040,'Ganzer|Körper']];
+/* Chakra-Symbole auf der Silhouette: an fünf Punkten ersetzt das Symbol den goldenen Mittelpunkt, Krone und Wurzel stehen frei */
+const CHP={kopf:'stirn',kehle:'kehle',herz:'herz',bauch:'solar',becken:'sakral'};
+const CHAT=h=>h[1]===368&&CHP[h[0]]||null;
+const CORE=(h,d)=>{const c=CHAT(h)&&C.find(z=>z.id===CHP[h[0]]);return c?`<g class="core cf" data-c="${c.id}" ${d}><circle r="18" cx="${h[1]}" cy="${h[2]}" fill="transparent"/>${sym(c,h[1],h[2],c.p===2?11:13)}</g>`:`<circle class="core" r="10" cx="${h[1]}" cy="${h[2]}" fill="#ffe7a8" ${d}/>`};
+const CFP=[['krone',368,138],['wurzel',368,700]];
+const CFREE=CFP.map(([id,x,y])=>`<g class="cf" data-c="${id}" role="button" tabindex="0" aria-label="${C.find(z=>z.id===id).n}"><circle r="26" cx="${x}" cy="${y}" fill="transparent"/>${sym(C.find(z=>z.id===id),x,y,14)}</g>`).join('');
+const fig=$('fig');
+function drawFig(){
+  const narrow=fig.clientWidth<520,E=emoM,P=E?GF.map(g=>[g.id,g.x,g.y,g.sd,g.ly,g.n,g.c]):HS,A=E?'data-f':'data-r';
+  const labels=P.map(h=>{const L=h[3]==='l',x=L?84:652,t=h[5].split('|');return `<line class="lead" x1="${L?96:640}" y1="${h[4]}" x2="${h[1]+(L?-30:30)}" y2="${h[2]}"/><text class="lab${!E&&cur===h[0]?' on':''}" ${A}="${h[0]}" x="${x}" y="${h[4]+(t.length>1?-8:14)}" text-anchor="${L?'end':'start'}">${t.map((w,i)=>`<tspan x="${x}" dy="${i?'1.05em':0}">${w}</tspan>`).join('')}</text>`}).join('');
+  const hs=E?P.map((h,i)=>{const d=`style="animation-delay:${(i*.37).toFixed(2)}s"`;return `<g class="hs em" data-f="${h[0]}" tabindex="0" role="button" aria-label="${h[5]}" style="--hc:${h[6]}"><circle r="34" cx="${h[1]}" cy="${h[2]}" fill="transparent"/><circle class="echo" r="25" cx="${h[1]}" cy="${h[2]}" ${d}/><circle class="ring" r="25" cx="${h[1]}" cy="${h[2]}" ${d}/><circle class="core" r="9" cx="${h[1]}" cy="${h[2]}" fill="${h[6]}" stroke="#fff6dc" stroke-width="2" ${d}/></g>`}).join(''):HS.map((h,i)=>{const r=R.find(z=>z.id===h[0]),d=`style="animation-delay:${(i*.37).toFixed(2)}s"`;return `<g class="hs${cur===h[0]?' on':''}" data-r="${h[0]}" tabindex="0" role="button" aria-label="${r.n}"><circle r="46" cx="${h[1]}" cy="${h[2]}" fill="transparent"/><circle class="echo" r="28" cx="${h[1]}" cy="${h[2]}" ${d}/><circle class="ring" r="28" cx="${h[1]}" cy="${h[2]}" ${d}/>${CORE(h,d)}</g>`}).join('');
+  fig.innerHTML=`<svg viewBox="${narrow?'-240 0 1216 1313':'-330 0 1396 1313'}" preserveAspectRatio="xMidYMid meet" class="${narrow?'small':''}" role="img" aria-label="${E?'Körper-Silhouette mit Gefühlen zum Antippen':'Leuchtende Körper-Silhouette mit goldener Aura zum Antippen'}">
+  <defs><radialGradient id="fade" cx="50%" cy="48%" r="58%"><stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+  <mask id="m"><rect width="736" height="1313" fill="url(#fade)"/></mask>
+  <radialGradient id="glow"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></radialGradient>
+  <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".9"/><stop offset=".35" stop-color="#ffe2a0" stop-opacity=".25"/><stop offset=".8" stop-color="#ffe2a0" stop-opacity=".12"/><stop offset="1" stop-color="#ffe2a0" stop-opacity=".5"/></linearGradient></defs>
+  <rect class="aura"${E?'':' data-r="ganz"'}x="-400" y="-20" width="1540" height="1360" fill="#0c0806"/>
+  <image href="Sillhouette.jpg" width="736" height="1313" mask="url(#m)" pointer-events="none"/>
+  <g class="glow" pointer-events="none">${aura}</g>
+  ${labels}${E?'':CFREE}${hs}</svg>`;
+}
+const ro=new ResizeObserver(drawFig);ro.observe(fig);
+fig.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f)return go('gefuehl-'+f.dataset.f);const t=e.target.closest('[data-c],[data-r]');if(t)go(t.dataset.c?'chakra-'+t.dataset.c:'bereich-'+t.dataset.r)});
+fig.addEventListener('keydown',e=>{const s=e.target.dataset;if((e.key==='Enter'||e.key===' ')&&s.f){e.preventDefault();return go('gefuehl-'+s.f)}if((e.key==='Enter'||e.key===' ')&&(s.r||s.c)){e.preventDefault();go(s.c?'chakra-'+s.c:'bereich-'+s.r)}});
+
+function chips(){$('chips').innerHTML=R.map(r=>`<button class="chip${cur===r.id?' on':''}" data-r="${r.id}"><i style="background:${r.c}"></i>${r.s}</button>`).join('')}
+function crow(){$('crow').innerHTML=C.map(c=>`<button class="cb${curC===c.id?' on':''}" data-c="${c.id}" aria-label="${c.n}" title="${c.n}" style="--cc:${c.c}">${icon(c,28)}</button>`).join('')}
+$('crow').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)go('chakra-'+b.dataset.c)});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)go('bereich-'+b.dataset.r)});
+
+const item=(x,sub)=>`<li><button data-id="${x.id}"><b>${esc(x.n)}</b><span>${esc(x.t)}</span>${sub?`<small>${esc(x.r.n)}</small>`:''}<em>›</em></button></li>`;
+function intro(){return `<div class="intro"><h2>Dein Körper spricht zu dir</h2><p class="kicker">Er bestraft dich nicht.</p>
+<p>Tippe auf eine leuchtende Stelle der Figur oder wähle einen Bereich. Zu jedem körperlichen Zeichen findest du ein mögliches seelisches Thema, Fragen an dich, eine Frequenz zum Anhören, eine Affirmation und eine Übung.</p>
+<p class="note"><b>Wie du diese Übersicht nutzen kannst.</b> Die Deutungen stammen aus der psychosomatischen und spirituellen Tradition (u. a. Louise Hay, Rüdiger Dahlke, Chakrenlehre). Sie sind Einladungen zur Selbstbefragung, keine Ursachen im medizinischen Sinn. Wenn eine Deutung in dir nachklingt, ist sie für dich wertvoll. Wenn nicht, lass sie los.</p>
+<p class="note"><b>Ohne Schuld.</b> Bitte mach dir keinen Vorwurf im Sinne von „Ich habe mich krank gemacht“.</p>
+<h3 class="bh">Oft gesucht</h3><ul class="list">${['blasenentzuendung','taubheit-im-mund','blaeschen-und-aphthen-im-mund','kloss-im-hals','erschoepfung'].map(id=>item(ALL.find(x=>x.id===id))).join('')}</ul>
+<h3 class="bh">Die sieben Chakren</h3><ul class="clist">${C.map(c=>`<li><button data-c="${c.id}" style="--cc:${c.c}">${icon(c,40)}<span><b>${c.n}</b><small>${c.sk} · ${c.t}</small></span></button></li>`).join('')}</ul></div>`}
+function panel(){
+  if(emoM){$('panel').innerHTML=emoPanel();return}
+  const q=$('q').value.trim().toLowerCase();const p=$('panel');
+  if(q){const m=ALL.filter(x=>(x.n+' '+x.t+' '+x.d+' '+x.r.n+' '+x.r.k).toLowerCase().includes(q));
+    p.innerHTML=`<h2>Suche</h2><p class="kicker">${m.length} Treffer für „${esc(q)}“</p>${m.length?`<ul class="list">${m.map(x=>item(x,1)).join('')}</ul>`:'<p class="empty">Nichts gefunden. Versuche ein anderes Wort, z. B. Angst, Wut, Trauer oder Grenzen.</p>'}`;return}
+  const c=C.find(z=>z.id===curC);
+  if(c){const m=MU[c.id];p.innerHTML=`<div class="chead">${icon(c,72)}<div><h2>${c.n}</h2><p class="kicker">${c.sk} · ${c.t}</p></div></div>
+    <p class="cmeta"><i style="background:${c.c}"></i>Farbe ${c.fb} · ${c.hz} Hz · ${HZ[c.hz]}</p>
+    <section class="ccard" style="--cc:${c.c}"><h3>Dein Klang</h3>
+     <div class="player"><div class="orb"><span class="w"></span><span class="w"></span><button id="pbtn" aria-label="Frequenz abspielen">${PLAY}</button></div>
+     <div><div class="hz">${c.hz} <small>Hz</small></div><p class="pmeta">${HZ[c.hz]}</p>
+     <div class="prow"><label for="vol">Lautstärke <input id="vol" type="range" min="5" max="100" value="35"></label>
+     <label for="dur">Dauer <select id="dur"><option value="3">3 Min.</option><option value="5" selected>5 Min.</option><option value="10">10 Min.</option><option value="20">20 Min.</option></select></label>
+     <span class="timer" id="tm"></span></div></div></div><p class="pmeta">Kopfhörer empfohlen</p></section>
+    <section class="ccard" style="--cc:${c.c}"><h3>Deine Mudra</h3><div class="mrow"><img src="Mudras/kontur-${c.id}.jpg" alt="Handhaltung für das ${c.n}"><div><p>${m.how}</p><p class="ton">Keimsilbe <b>${m.ton}</b> · ${m.sing}</p><p class="pmeta">Keimsilbe im Chor, zum Mitsingen</p><audio class="silbe" controls loop preload="none" src="werkzeug/audio/chor-${m.ton.toLowerCase()}.m4a"></audio></div></div><p class="pmeta">${MUDRA_TIPP}</p></section>
+    ${c.r.map(id=>{const r=R.find(z=>z.id===id);return `<h3 class="bh">${r.n}</h3><ul class="list">${r.x.map(x=>item(x)).join('')}</ul>`}).join('')}`;
+    $('pbtn').onclick=()=>osc?stop():play(c.hz);$('vol').oninput=()=>{if(gain)gain.gain.setTargetAtTime(+$('vol').value/100*.3,ac.currentTime,.1)};return}
+  const r=R.find(z=>z.id===cur);
+  p.innerHTML=r?`<h2>${r.n}</h2>${r.k?`<p class="kicker">${r.k}</p>`:''}${chOf(r).length?`<div class="ctags">${chOf(r).map(ctag).join('')}</div>`:''}<ul class="list">${r.x.map(x=>item(x)).join('')}</ul>`:intro();
+}
+$('panel').addEventListener('click',e=>{const eb=e.target.closest('[data-e]');if(eb)return go('gefuehl-'+eb.dataset.e);const b=e.target.closest('[data-id]');if(b)return go('thema-'+b.dataset.id);const c=e.target.closest('[data-c]');if(c)go('chakra-'+c.dataset.c)});
+$('q').addEventListener('input',()=>{if(!$('vHome').hidden)panel();else go('')});
+$('home').addEventListener('click',()=>{$('q').value='';go('')});
+$('home').addEventListener('keydown',e=>{if(e.key==='Enter'){$('q').value='';go('')}});
+
+/* Ton */
+let ac=null,osc=null,gain=null,tmr=null,left=0;
+function stop(){clearInterval(tmr);if(osc){const o=osc;gain.gain.cancelScheduledValues(ac.currentTime);gain.gain.setTargetAtTime(0,ac.currentTime,.25);setTimeout(()=>{try{o.stop()}catch(e){}},1200);osc=null}
+  const pl=document.querySelector('.player');if(pl){pl.classList.remove('playing');$('pbtn').innerHTML=PLAY;$('tm').textContent=''}}
+const PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+function play(hz){
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+  osc=ac.createOscillator();gain=ac.createGain();osc.type='sine';osc.frequency.value=hz;gain.gain.value=0;osc.connect(gain).connect(ac.destination);osc.start();
+  gain.gain.setTargetAtTime(+$('vol').value/100*.3,ac.currentTime,.6);}catch(e){$('tm').textContent='Ton konnte nicht starten.';return}
+  if(curC||cur)logB(curC?'c:'+curC:'r:'+cur);
+  document.querySelector('.player').classList.add('playing');$('pbtn').innerHTML=PAUSE;
+  left=+$('dur').value*60;const show=()=>{$('tm').textContent=`noch ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`};show();
+  tmr=setInterval(()=>{left--;show();if(left<=0)stop()},1000);
+}
+
+function detail(x){
+  const r=x.r,others=r.x.filter(y=>y!==x),cs=chOf(r);
+  $('vDetail').innerHTML=`<button class="back" id="back">‹ Zurück zu ${esc(r.n)}</button>
+  <p class="kicker" style="margin:8px 0 0">${esc(r.n)}${r.k?' · '+esc(r.k):''}</p>
+  <h1>${esc(x.n)}</h1><p class="theme">${esc(x.t)}</p>
+  ${cs.length?`<div class="ctags">${cs.map(ctag).join('')}</div>`:''}
+  <section class="sec"><h3>Was dein Körper dir sagen möchte</h3><p>${esc(x.d)}</p></section>
+  <section class="sec"><h3>Fragen an dich</h3><ul>${x.q.map(q=>`<li>${esc(q)}</li>`).join('')}</ul></section>
+  <section class="sec"><h3>Deine Frequenz</h3>
+   <div class="player"><div class="orb"><span class="w"></span><span class="w"></span><button id="pbtn" aria-label="Frequenz abspielen">${PLAY}</button></div>
+   <div><div class="hz">${x.hz} <small>Hz</small></div><p class="pmeta">${HZ[x.hz]}</p>
+   <div class="prow"><label for="vol">Lautstärke <input id="vol" type="range" min="5" max="100" value="35"></label>
+   <label for="dur">Dauer <select id="dur"><option value="3">3 Min.</option><option value="5" selected>5 Min.</option><option value="10">10 Min.</option><option value="20">20 Min.</option></select></label>
+   <span class="timer" id="tm"></span></div></div></div>
+   <p class="pmeta" style="margin-top:12px">Am besten mit Kopfhörern und leise. Schließe die Augen, atme ruhig und lege eine Hand auf die Körperstelle.</p></section>
+  <section class="sec"><h3>Deine Affirmation</h3><p class="aff">„${esc(x.a)}“</p><button class="btn" id="cp">Affirmation kopieren</button>
+   <p class="pmeta" style="margin-top:10px">Sprich sie dreimal laut, am besten mit einer Hand auf der Körperstelle.</p></section>
+  <section class="sec"><h3>Übung für jetzt</h3><p>${esc(x.u)}</p></section>
+  <section class="sec"><h3>Für deinen Alltag</h3><p>${esc(x.i).split("\n\n").join("</p><p>")}</p></section>
+  ${x.w?`<section class="sec"><div class="warn"><b>Bitte achte auf deinen Körper.</b> ${esc(x.w)}</div></section>`:''}
+  <section class="sec"><h3>Mehr aus diesem Bereich</h3><div class="rel">${others.map(y=>`<button class="chip" data-id="${y.id}">${esc(y.n)}</button>`).join('')}</div></section>`;
+  $('back').onclick=()=>go('bereich-'+r.id);
+  $('pbtn').onclick=()=>osc?stop():play(x.hz);
+  $('vol').oninput=()=>{if(gain)gain.gain.setTargetAtTime(+$('vol').value/100*.3,ac.currentTime,.1)};
+  $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(x.a);$('cp').textContent='Kopiert ✓'}catch(e){$('cp').textContent='Kopieren nicht möglich'}};
+  $('vDetail').onclick=e=>{const b=e.target.closest('.rel [data-id]');if(b)return go('thema-'+b.dataset.id);const c=e.target.closest('[data-c]');if(c)go('chakra-'+c.dataset.c)};
+}
+
+/* Gefühle & Emotionen */
+let emoM=false,curE=null;
+const EPIC=`<svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="eg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f3dfa2" stop-opacity=".9"/><stop offset=".35" stop-color="#cfa452" stop-opacity=".35"/><stop offset="1" stop-color="#cfa452" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="100" r="90" fill="url(#eg)"/>${[24,40,56,72].map((r,i)=>`<circle cx="100" cy="100" r="${r}" fill="none" stroke="#e6c77d" stroke-opacity="${.75-i*.15}" stroke-width=".8"/>`).join('')}<circle cx="100" cy="100" r="9" fill="#f3dfa2"/></svg>`;
+const EMOINTRO='Tippe auf einen farbigen Kreis. Dort zeigt sich ein Gefühl oft im Körper. Du erfährst, welche Emotion dahintersteckt, wie du sie anschauen kannst und mit welcher Übung du in solchen Momenten wieder zu dir findest.',EMOWARN='Wenn ein Gefühl dich über längere Zeit überflutet oder du dich nicht mehr sicher fühlst, hol dir Unterstützung bei einem Menschen, dem du vertraust, oder in einer therapeutischen Begleitung.';
+const fItem=g=>`<li><button data-e="${g.id}"><b>${esc(g.n)}</b><span>${esc(g.o)} · ${esc(g.k)}</span><em>›</em></button></li>`;
+function emoView(){$('chips').hidden=emoM;$('crow').hidden=emoM;$('emo').hidden=!emoM;
+  document.querySelectorAll('#vsw button').forEach(b=>b.classList.toggle('on',(b.dataset.m==='gefuehle')===emoM));
+  if(emoM)$('emo').innerHTML=`<div class="chips">${[...GF.map(g=>[g.id,g.c,g.s2||g.n]),...EMO.map(e=>[e.id,e.c,e.s])].map(([id,c,n])=>`<button class="chip" data-e="${id}"><i style="background:${c}"></i>${n}</button>`).join('')}</div>`}
+function emoPanel(){return `<h2>Gefühle &amp; Emotionen</h2><p class="kicker">Was du fühlst, darf da sein.</p><p>${EMOINTRO}</p><ul class="list">${GF.map(fItem).join('')}</ul>
+<h3 class="bh">Für besondere Momente</h3><ul class="list">${EMO.map(e=>`<li><button data-e="${e.id}"><b>${esc(e.n)}</b><span>${esc(e.t)}</span><em>›</em></button></li>`).join('')}</ul><p class="note"><b>Bitte achte auf dich.</b> ${EMOWARN}</p>`}
+function detailF(g){
+  $('vDetail').innerHTML=`<button class="back" id="back">‹ Zu Gefühle &amp; Emotionen</button>
+  <p class="fort"><i style="background:${g.c}"></i>${esc(g.o)}</p><h1>${esc(g.n)}</h1><p class="kicker">${esc(g.k)}</p>
+  <section class="sec"><h3>Was du spürst</h3><p>${esc(g.s)}</p></section>
+  <section class="sec"><h3>Welche Emotion dahintersteckt</h3><p>${esc(g.e)}</p></section>
+  <section class="sec"><h3>Es darf da sein</h3><p>${esc(DARF(g.n))}</p></section>
+  <section class="sec"><h3>Wie du jetzt reagieren kannst</h3><p>${esc(g.r)}</p></section>
+  <section class="sec"><h3>Deine Übung: ${esc(g.u[0])}</h3><p>${esc(g.u[1])}</p><button class="tb" id="fdone">${TPI} Übung gemacht</button></section>
+  <section class="sec"><h3>Dein Satz</h3><p class="aff">„${esc(g.a)}“</p><p class="pmeta">Sprich ihn langsam, mit einer Hand auf der Stelle, an der du das Gefühl spürst.</p></section>`;
+  $('back').onclick=()=>go('gefuehle');$('fdone').onclick=()=>{logB('f:'+g.id);$('fdone').innerHTML=TPI+' Im Kalender eingetragen'};
+  $('vDetail').onclick=null;$('vDetail').onchange=null;
+}
+function detailE(e){
+  $('vDetail').innerHTML=`<button class="back" id="back">‹ Zu Gefühle &amp; Emotionen</button>
+  <h1>${esc(e.n)}</h1><p class="kicker">${esc(e.t)}</p>
+  <section class="sec"><h3>Was gerade in dir passiert</h3><p>${esc(e.d)}</p></section>
+  <section class="sec"><h3>Klang für deine Augen</h3><div class="ecard"><div class="hz">${e.hz} <small>Hz</small></div><p class="pmeta">${HZ[e.hz]} · mit tibetischen Klangschalen · 5 Minuten</p><audio class="eaudio" controls loop preload="none" src="werkzeug/audio/${e.au}.m4a"></audio><p class="pmeta">Leise und mit geschlossenen Augen hören, am besten mit Kopfhörern.</p></div></section>
+  <section class="sec"><h3>Übung für deine Augen</h3><p>${esc(e.u)}</p></section>
+  <section class="sec"><h3>Fragen an dich</h3><ul>${e.q.map(q=>`<li>${esc(q)}</li>`).join('')}</ul></section>
+  <section class="sec"><h3>Deine Affirmation</h3><p class="aff">„${esc(e.a)}“</p></section>
+  <section class="sec"><h3>Für deinen Alltag</h3><p>${esc(e.i).split("\n\n").join("</p><p>")}</p></section>
+  <section class="sec"><div class="warn"><b>Bitte achte auf dich.</b> ${esc(e.w)}</div></section>`;
+  $('back').onclick=()=>go('gefuehle');$('vDetail').onclick=null;$('vDetail').onchange=null;
+}
+document.addEventListener('play',e=>{if(e.target.matches&&e.target.matches('audio.eaudio')&&curE)logB('e:'+curE)},true);
+$('vsw').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)go(b.dataset.m==='gefuehle'?'gefuehle':'')});
+$('emo').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b)go('gefuehl-'+b.dataset.e)});
+
+/* Herzklänge: Button neben den Tabs */
+const HKI='<svg viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12C4 6 6 6 8 12S12 18 14 12M34 12C36 6 38 6 40 12S44 18 46 12"/><path class="hh" d="M24 19C18 15 15.5 12 15.5 9C15.5 6.6 17.4 5 19.4 5C21.2 5 22.6 6 24 7.8C25.4 6 26.8 5 28.6 5C30.6 5 32.5 6.6 32.5 9C32.5 12 30 15 24 19Z"/></svg>';
+const HK=[{id:'selbstliebe',n:'Absolute Selbstliebe',hz:528,c:'#e48aa8',au:'selbstliebe-528',k:'Frequenz der Liebe · mit tiefen, warmen Klangflächen',
+ t:'528 Hz gilt als Frequenz der Liebe und des Herzens. Die ganze Musik ist auf 528 Hz gestimmt, die Frequenz klingt rein und durchgehend mit. Leg eine Hand auf dein Herz, die andere auf deinen Bauch, und lass dich ganz von dir selbst halten. Mit jedem Ausatmen darfst du ein Stück weicher werden, mit dir und zu dir.',
+ a:'Ich liebe mich bedingungslos, genau so, wie ich bin.'},
+{id:'reinigung',n:'Aura- und Chakrenreinigung',hz:999,c:'#a99be0',au:'reinigung-999',k:'Klärung und Neubeginn · mit tiefen, warmen Klangflächen',
+ t:'999 Hz steht für Klärung, Abschluss und Neubeginn. Die ganze Musik ist auf 999 Hz gestimmt, die Frequenz klingt rein und durchgehend mit. Stell dir vor, wie klares, warmes Wasser von deinem Scheitel durch alle Chakren nach unten fließt und alles mitnimmt, was nicht zu dir gehört. Es fließt durch deine Füße in die Erde.',
+ a:'Ich bin klar, rein und ganz bei mir.'}];
+function herzklang(){
+  $('vDetail').innerHTML=`<button class="back" id="back">‹ Zur Startseite</button>
+  <h1>Herzklänge</h1><p class="kicker">Deine Frequenzen, eingebettet in Musik</p>
+  ${HK.map(x=>`<div class="hkcard" style="--kc:${x.c}"><h3>${x.n}</h3><div class="hz">${x.hz} <small>Hz</small></div><p class="pmeta">${x.k} · läuft ohne Pause in Schleife</p>
+  <audio class="hkaudio" data-k="${x.id}" controls loop preload="none" src="werkzeug/audio/${x.au}.m4a"></audio><p>${esc(x.t)}</p><p class="aff">„${esc(x.a)}“</p></div>`).join('')}
+  <p class="pmeta">Am schönsten mit Kopfhörern, leise und mit geschlossenen Augen. Die Wirkung von Frequenzen ist wissenschaftlich nicht belegt. Nimm, was dir guttut.</p>`;
+  $('back').onclick=()=>go('');$('vDetail').onclick=null;$('vDetail').onchange=null;
+}
+$('hzb').innerHTML=HKI;$('hzb').addEventListener('click',()=>go('herzklang'));
+document.addEventListener('play',e=>{if(e.target.matches&&e.target.matches('audio.hkaudio'))logB('k:'+e.target.dataset.k)},true);
+
+/* Tagebuch: Kalender und Tempel-Checkliste (gespeichert nur in diesem Browser) */
+const TK='ichbin-tagebuch',TEMPEL=[['aura','Reinigung meiner Aura'],['grenzen','Abgrenzen'],['spueren','Meinen Körper spüren'],['atem','Atemübungen gemacht'],['affirm','Meine Affirmationen gesprochen']];
+const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function tbLoad(){try{return JSON.parse(localStorage.getItem(TK))||{}}catch(e){return {}}}
+function tbSet(k,fn){const o=tbLoad(),d=o[k]||{b:[],t:[]};fn(d);if(!d.b.length&&!d.t.length)delete o[k];else o[k]=d;try{localStorage.setItem(TK,JSON.stringify(o))}catch(e){}}
+function logB(id){tbSet(dkey(new Date()),d=>{if(!d.b.includes(id))d.b.push(id)})}
+function bInfo(id){const [t,x]=id.split(':');const o=t==='c'?C.find(c=>c.id===x):t==='e'?EMO.find(z=>z.id===x):t==='f'?GF.find(z=>z.id===x):t==='k'?HK.find(z=>z.id===x):R.find(r=>r.id===x);return o?{n:t==='r'?o.s:o.n,c:o.c}:null}
+const fdate=k=>new Date(k+'T12:00').toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
+document.addEventListener('play',e=>{if(e.target.matches&&e.target.matches('audio.silbe')&&curC)logB('c:'+curC)},true);
+function tempel(){
+  const k=dkey(new Date()),d=tbLoad()[k]||{b:[],t:[]};
+  $('vDetail').innerHTML=`<button class="back" id="back">‹ Zur Startseite</button>
+  <h1>Das hab ich heut für meinen Tempel gemacht</h1><p class="kicker">${fdate(k)}</p>
+  <section class="sec"><ul class="check">${TEMPEL.map(([id,n])=>`<li><label><input type="checkbox" data-t="${id}"${d.t.includes(id)?' checked':''}><span>${n}</span></label></li>`).join('')}</ul></section>
+  <section class="sec"><h3>Für diese Bereiche</h3>
+  <div class="rel">${[...R.map(r=>'r:'+r.id),...C.map(c=>'c:'+c.id),...EMO.map(e=>'e:'+e.id),...HK.map(x=>'k:'+x.id)].map(id=>{const i=bInfo(id);return `<button class="chip${d.b.includes(id)?' on':''}" data-b="${id}"><i style="background:${i.c}"></i>${i.n}</button>`}).join('')}</div></section>
+  <button class="tb" id="tocal">${CALI} Zum Kalender</button>`;
+  $('back').onclick=()=>go('');$('tocal').onclick=()=>go('kalender');
+  $('vDetail').onchange=e=>{const c=e.target.closest('[data-t]');if(c)tbSet(k,d=>{d.t=d.t.filter(x=>x!==c.dataset.t);if(c.checked)d.t.push(c.dataset.t)})};
+  $('vDetail').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;const id=b.dataset.b;let on;tbSet(k,d=>{on=!d.b.includes(id);d.b=d.b.filter(x=>x!==id);if(on)d.b.push(id)});b.classList.toggle('on',on)};
+}
+let calM=null,calSel=null;
+function kalender(){
+  const now=new Date();calM=calM||new Date(now.getFullYear(),now.getMonth(),1);
+  const o=tbLoad(),y=calM.getFullYear(),m=calM.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate(),today=dkey(now);
+  let cells='';for(let i=0;i<first;i++)cells+='<div></div>';
+  for(let n=1;n<=days;n++){const k=dkey(new Date(y,m,n)),e=o[k];
+    const dots=e?e.b.map(id=>{const i=bInfo(id);return i?`<i style="background:${i.c}"></i>`:''}).join('')+(e.t.length?'<i class="tp"></i>':''):'';
+    cells+=`<button class="cd${k===today?' heute':''}${k===calSel?' sel':''}" data-k="${k}" aria-label="${fdate(k)}"><span>${n}</span><span class="dots">${dots}</span></button>`}
+  const s=calSel&&o[calSel];
+  $('vDetail').innerHTML=`<button class="back" id="back">‹ Zur Startseite</button><h1>Kalender</h1>
+  <p class="kicker">Jeder Punkt ist ein Moment, den du dir geschenkt hast.</p>
+  <div class="cal"><div class="calh"><button class="btn" id="prev" aria-label="Vorheriger Monat">‹</button><b>${calM.toLocaleDateString('de-DE',{month:'long',year:'numeric'})}</b><button class="btn" id="next" aria-label="Nächster Monat">›</button></div>
+  <div class="calg">${['Mo','Di','Mi','Do','Fr','Sa','So'].map(w=>`<div class="wd">${w}</div>`).join('')}${cells}</div></div>
+  ${calSel?`<section class="sec"><h3>${fdate(calSel)}</h3>${s?`<ul class="clog">${s.b.map(id=>{const i=bInfo(id);return i?`<li><i style="background:${i.c}"></i>${i.n}</li>`:''}).join('')}${s.t.map(t=>{const x=TEMPEL.find(z=>z[0]===t);return x?`<li><i class="tp"></i>${x[1]}</li>`:''}).join('')}</ul>`:'<p class="empty">An diesem Tag ist nichts eingetragen.</p>'}</section>`:''}
+  <button class="tb" id="totp">${TPI} Das hab ich heut für meinen Tempel gemacht</button>`;
+  $('back').onclick=()=>go('');$('totp').onclick=()=>go('tempel');
+  $('prev').onclick=()=>{calM=new Date(y,m-1,1);kalender()};$('next').onclick=()=>{calM=new Date(y,m+1,1);kalender()};
+  $('vDetail').onchange=null;$('vDetail').onclick=e=>{const b=e.target.closest('[data-k]');if(b){calSel=b.dataset.k;kalender()}};
+}
+const CALI='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',TPI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
+$('tbar').innerHTML=`<button class="tb" data-go="kalender">${CALI} Kalender</button><button class="tb" data-go="tempel">${TPI} Das hab ich heut für meinen Tempel gemacht</button>`;
+$('tbar').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+
+
+function go(h){if(location.hash.slice(1)===h)route();else location.hash=h}
+function route(){
+  stop();const h=location.hash.slice(1);
+  if(h.startsWith('gefuehl-')){const g=GF.find(z=>z.id===h.slice(8));if(g){cur=curC=curE=null;$('vHome').hidden=true;$('vDetail').hidden=false;detailF(g);scrollTo(0,0);return}}
+  if(h.startsWith('gefuehl-')){const e=EMO.find(z=>z.id===h.slice(8));if(e){cur=curC=null;curE=e.id;$('vHome').hidden=true;$('vDetail').hidden=false;detailE(e);scrollTo(0,0);return}}
+  curE=null;emoM=h==='gefuehle';
+  $('hzb').classList.toggle('on',h==='herzklang');
+  if(h==='herzklang'){cur=curC=null;$('vHome').hidden=true;$('vDetail').hidden=false;herzklang();scrollTo(0,0);return}
+  if(h==='kalender'||h==='tempel'){cur=curC=null;$('vHome').hidden=true;$('vDetail').hidden=false;h==='tempel'?tempel():kalender();scrollTo(0,0);return}
+  if(h.startsWith('thema-')){const x=ALL.find(y=>y.id===h.slice(6));if(x){cur=x.r.id;curC=null;$('vHome').hidden=true;$('vDetail').hidden=false;detail(x);scrollTo(0,0);return}}
+  curC=h.startsWith('chakra-')?h.slice(7):null;if(!C.find(c=>c.id===curC))curC=null;
+  cur=h.startsWith('bereich-')?h.slice(8):null;if(!R.find(r=>r.id===cur))cur=null;
+  $('vDetail').hidden=true;$('vHome').hidden=false;drawFig();chips();crow();panel();emoView();
+  if((cur||curC)&&innerWidth<860)$('panel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
+addEventListener('hashchange',route);
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+route();
+}
+</script>
+</body>
+</html>
