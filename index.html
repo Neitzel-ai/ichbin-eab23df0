@@ -149,6 +149,13 @@ i.tp{border:1.6px solid var(--gold);box-sizing:border-box;background:none}
 .list span{color:var(--mut);grid-column:1}
 .list em{grid-row:1/3;grid-column:2;align-self:center;color:var(--gold);font-style:normal;font-size:22px}
 .list small{color:var(--gold);font-style:italic;grid-column:1}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 0;padding:0;list-style:none}
+.tile{position:relative;aspect-ratio:1/1;display:flex;align-items:flex-end;justify-content:flex-start;padding:14px;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:16px;background:color-mix(in srgb,var(--gold) 9%,var(--bg)) center/cover no-repeat;color:var(--ink);text-align:left;text-decoration:none;font:600 21px/1.15 "Cormorant Garamond",serif;overflow:hidden;width:100%;box-sizing:border-box}
+.tile.img{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.55)}
+.tile.img::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.45),transparent 60%)}
+.tile span{position:relative}
+a.tile,button.tile{cursor:pointer}a.tile:hover,button.tile:hover{border-color:var(--gold)}
+.bsub{margin:-4px 0 12px;color:var(--mut);font-style:italic;font-size:19px}
 .empty{color:var(--mut);font-style:italic;padding:16px 0}
 /* Detail */
 .detail{max-width:860px;margin:0 auto;padding:24px max(5vw,16px) 56px}
@@ -521,12 +528,13 @@ function detail(x){
 let emoM=false,curE=null;
 const EPIC=`<svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="eg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f3dfa2" stop-opacity=".9"/><stop offset=".35" stop-color="#cfa452" stop-opacity=".35"/><stop offset="1" stop-color="#cfa452" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="100" r="90" fill="url(#eg)"/>${[24,40,56,72].map((r,i)=>`<circle cx="100" cy="100" r="${r}" fill="none" stroke="#e6c77d" stroke-opacity="${.75-i*.15}" stroke-width=".8"/>`).join('')}<circle cx="100" cy="100" r="9" fill="#f3dfa2"/></svg>`;
 const EMOINTRO='Tippe auf einen farbigen Kreis. Dort zeigt sich ein Gefühl oft im Körper. Du erfährst, welche Emotion dahintersteckt, wie du sie anschauen kannst und mit welcher Übung du in solchen Momenten wieder zu dir findest.',EMOWARN='Wenn ein Gefühl dich über längere Zeit überflutet oder du dich nicht mehr sicher fühlst, hol dir Unterstützung bei einem Menschen, dem du vertraust, oder in einer therapeutischen Begleitung.';
+const STRAT=[['streit','Regeneration nach Streit'],['recht','Recht haben?'],['verantwortung','Verantwortung'],['deine-gefuehle','Deine Gefühle'],['akzeptanz','Akzeptanz'],['pause','Deine Pause'],['abwarten','Warte ab und reagiere anders'],['atemtechnik','Atemtechnik'],['anker','Deine Anker'],['kanalisieren','Kanalisieren'],['benennen','Benenne deine Gefühle'],['schuld-verantwortung','Verwechsle nicht Schuld mit Verantwortung'],['umformulieren','Formuliere Sätze um'],['ich-bin','Ich bin …'],['was-wenn','Dein Plan – Was wenn …'],['emotions-team','Dein Emotions-Team'],['worst-case','Stoppe das Worst-Case-Szenario'],['klarheit','Klarheit'],['gedanken','Deine Gedanken wahrnehmen'],['nein-sagen','Nein sagen'],['frust','Frust'],['ueberforderung','Überforderung']];
 const fItem=g=>`<li><button data-e="${g.id}"><b>${esc(g.n)}</b><span>${esc(g.o)} · ${esc(g.k)}</span><em>›</em></button></li>`;
 function emoView(){$('chips').hidden=emoM;$('crow').hidden=emoM;$('emo').hidden=!emoM;
   document.querySelectorAll('#vsw button').forEach(b=>b.classList.toggle('on',(b.dataset.m==='gefuehle')===emoM));
   if(emoM)$('emo').innerHTML=`<div class="chips">${[...GF.map(g=>[g.id,g.c,g.s2||g.n]),...EMO.map(e=>[e.id,e.c,e.s])].map(([id,c,n])=>`<button class="chip" data-e="${id}"><i style="background:${c}"></i>${n}</button>`).join('')}</div>`}
 function emoPanel(){return `<h2>Gefühle &amp; Emotionen</h2><p class="kicker">Was du fühlst, darf da sein.</p><p>${EMOINTRO}</p><ul class="list">${GF.map(fItem).join('')}</ul>
-<h3 class="bh">Für besondere Momente</h3><ul class="list">${EMO.map(e=>`<li><button data-e="${e.id}"><b>${esc(e.n)}</b><span>${esc(e.t)}</span><em>›</em></button></li>`).join('')}</ul><p class="note"><b>Bitte achte auf dich.</b> ${EMOWARN}</p>`}
+<h3 class="bh">Für besondere Momente</h3><p class="bsub">Strategie &amp; Übungen</p><div class="tiles">${STRAT.map(([id,n,b])=>{const st=b?` style="background-image:url('${b}')"`:'',cl=`tile${b?' img':''}`;return EMO.some(e=>e.id===id)?`<button class="${cl}" data-e="${id}"${st}><span>${esc(n)}</span></button>`:`<div class="${cl}"${st}><span>${esc(n)}</span></div>`}).join('')}</div><p class="note"><b>Bitte achte auf dich.</b> ${EMOWARN}</p>`}
 function detailF(g){
   $('vDetail').innerHTML=`<button class="back" id="back">‹ Zu Gefühle &amp; Emotionen</button>
   <p class="fort"><i style="background:${g.c}"></i>${esc(g.o)}</p><h1>${esc(g.n)}</h1><p class="kicker">${esc(g.k)}</p>
@@ -587,11 +595,11 @@ function tempel(){
   const k=dkey(new Date()),d=tbLoad()[k]||{b:[],t:[]};
   $('vDetail').innerHTML=`<button class="back" id="back">‹ Zur Startseite</button>
   <h1>Das hab ich heut für meinen Tempel gemacht</h1><p class="kicker">${fdate(k)}</p>
-  <section class="sec"><ul class="check">${TEMPEL.map(([id,n])=>`<li><label><input type="checkbox" data-t="${id}"${d.t.includes(id)?' checked':''}><span>${n}</span></label></li>`).join('')}</ul></section>
+  <section class="sec"><ul class="check">${TEMPEL.map(([id,n])=>`<li><label><input type="checkbox" data-t="${id}"${d.t.includes(id)?' checked':''}><span>${n}</span></label></li>`).join('')}</ul><button class="tb" id="eintragen">${CALI} In Kalender eintragen</button></section>
   <section class="sec"><h3>Für diese Bereiche</h3>
   <div class="rel">${[...R.map(r=>'r:'+r.id),...C.map(c=>'c:'+c.id),...EMO.map(e=>'e:'+e.id),...HK.map(x=>'k:'+x.id)].map(id=>{const i=bInfo(id);return `<button class="chip${d.b.includes(id)?' on':''}" data-b="${id}"><i style="background:${i.c}"></i>${i.n}</button>`}).join('')}</div></section>
   <button class="tb" id="tocal">${CALI} Zum Kalender</button>`;
-  $('back').onclick=()=>go('');$('tocal').onclick=()=>go('kalender');
+  $('back').onclick=()=>go('');$('tocal').onclick=()=>go('kalender');$('eintragen').onclick=()=>{calSel=k;calM=null;go('kalender')};
   $('vDetail').onchange=e=>{const c=e.target.closest('[data-t]');if(c)tbSet(k,d=>{d.t=d.t.filter(x=>x!==c.dataset.t);if(c.checked)d.t.push(c.dataset.t)})};
   $('vDetail').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;const id=b.dataset.b;let on;tbSet(k,d=>{on=!d.b.includes(id);d.b=d.b.filter(x=>x!==id);if(on)d.b.push(id)});b.classList.toggle('on',on)};
 }
