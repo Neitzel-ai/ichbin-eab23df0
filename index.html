@@ -407,13 +407,13 @@ const C=[
 const chOf=r=>C.filter(c=>c.r.includes(r.id));
 /* Mudras zu den Chakren (Handhaltung nach der Vorlage „Chakra Mudras & Mantras“), Bilder in Mudras/<id>.jpg */
 const MU={
-krone:{how:'Halte die Hände vor dem Bauch und verschränke die Finger. Nur die kleinen Finger zeigen gestreckt nach oben und berühren sich an den Spitzen.',ton:'OM',sing:'Lang A-A-A-U-U-M'},
-stirn:{how:'Halte die Hände vor dem unteren Teil der Brust. Die Mittelfinger sind gestreckt und berühren sich an den Spitzen, die übrigen Finger sind im ersten Gelenk gebeugt und berühren sich oben.',ton:'OM',sing:'Lang A-A-A-U-U-M'},
-kehle:{how:'Halte die Hände vor dem Bauch und verschränke die Finger nach innen. Die Daumenspitzen berühren sich und bilden einen kleinen Kreis. Richte deine Aufmerksamkeit auf die Kehle.',ton:'HAM',sing:'Lang H-A-A-A-M'},
-herz:{how:'Rechte Hand: Zeigefinger und Daumen berühren sich vor der Mitte der Brust, auf Höhe des Herzens. Die linke Hand formt dieselbe Mudra und ruht auf dem linken Knie.',ton:'YAM',sing:'Lang Y-A-A-A-M'},
-solar:{how:'Lege die Handflächen aneinander und halte die Hände vor dem Bauch. Die Finger sind gestreckt und zeigen vom Körper weg, die Daumen sind überkreuzt.',ton:'RAM',sing:'Lang R-A-A-A-M'},
-sakral:{how:'Lege die Hände mit den Handflächen nach oben in den Schoß, die rechte Hand ruht auf der linken. Die Daumenspitzen berühren sich sanft.',ton:'VAM',sing:'Lang V-A-A-A-M'},
-wurzel:{how:'Daumen und Zeigefinger berühren sich an den Spitzen. Setz dich im Schneidersitz oder Lotussitz hin und lege die Hände so auf die Knie.',ton:'LAM',sing:'Lang L-A-A-A-M'}};
+krone:{how:'Lege die Fingerspitzen beider Hände aneinander, alle Finger zeigen nach oben. Die Handflächen bleiben leicht geöffnet, so entsteht ein spitzes Dach. Halte die Hände vor der Brust.',ton:'OM',sing:'Lang A-A-A-U-U-M'},
+stirn:{how:'Strecke beide Zeigefinger gerade nach oben. Die übrigen Finger sind gebeugt, und die Hände berühren sich an den gebeugten Fingern. Halte die Hände vor der Brust.',ton:'OM',sing:'Lang A-A-A-U-U-M'},
+kehle:{how:'Verschränke die Finger nach innen. Die Zeigefinger sind gestreckt und berühren sich an den Spitzen, so entsteht ein Dreieck. Die Daumen berühren sich und bilden darunter einen kleinen Kreis.',ton:'HAM',sing:'Lang H-A-A-A-M'},
+herz:{how:'Lass bei beiden Händen Daumen und Zeigefinger sich an den Spitzen berühren, so entsteht ein Kreis. Die übrigen Finger sind locker gestreckt. Halte die Hände nebeneinander vor der Mitte deiner Brust.',ton:'YAM',sing:'Lang Y-A-A-A-M'},
+solar:{how:'Strecke den Zeigefinger einer Hand gerade nach oben. Die übrigen Finger sind gebeugt, der Daumen liegt locker darüber. Halte die Hand vor deinem Bauch, auf Höhe des Solarplexus.',ton:'RAM',sing:'Lang R-A-A-A-M'},
+sakral:{how:'Lege die Hände locker übereinander, die Handflächen zeigen zueinander. Die Finger der oberen Hand ruhen sanft auf der unteren Hand. Halte sie entspannt vor dem Unterbauch.',ton:'VAM',sing:'Lang V-A-A-A-M'},
+wurzel:{how:'Lege die Hände aneinander. Die Mittelfinger sind gestreckt und berühren sich an den Spitzen, die übrigen Finger sind nach innen verschränkt. Die Daumen berühren sich und bilden einen Kreis. Halte die Hände vor dem Unterbauch.',ton:'LAM',sing:'Lang L-A-A-A-M'}};
 const MUH=(id,col,src)=>`<svg class="mh" style="--mc:${col}" viewBox="0 0 200 200" role="img" aria-label="Handhaltung"><clipPath id="mhc-${id}"><circle cx="100" cy="100" r="89"/></clipPath><circle cx="100" cy="100" r="89" fill="#f8f6f1"/><circle class="mh-halo" cx="100" cy="100" r="91" stroke="${col}"/><circle class="mh-ring" cx="100" cy="100" r="97" stroke="${col}"/><g clip-path="url(#mhc-${id})"><g class="mh-hand"><image href="${src||`Mudras/hand-${id}.jpg`}" x="4" y="26" width="192" height="146" preserveAspectRatio="xMidYMid meet"/></g></g><path class="mh-st" d="M172 30v12M166 36h12M28 158v12M22 164h12"/></svg>`;
 const MUDRA_TIPP='Halte die Mudra 3 bis 5 Minuten, atme ruhig und singe oder summe dabei die Keimsilbe. Wunderbar zusammen mit dem Klang.';
 function sym(c,cx,cy,r){
