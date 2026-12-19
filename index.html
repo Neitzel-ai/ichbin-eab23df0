@@ -575,7 +575,7 @@ $('hzb').innerHTML=HKI;$('hzb').addEventListener('click',()=>go('herzklang'));
 document.addEventListener('play',e=>{if(e.target.matches&&e.target.matches('audio.hkaudio'))logB('k:'+e.target.dataset.k)},true);
 
 /* Tagebuch: Kalender und Tempel-Checkliste (gespeichert nur in diesem Browser) */
-const TK='ichbin-tagebuch',TEMPEL=[['aura','Reinigung meiner Aura'],['grenzen','Abgrenzen'],['spueren','Meinen Körper spüren'],['atem','Atemübungen gemacht'],['affirm','Meine Affirmationen gesprochen']];
+const TK='ichbin-tagebuch',TEMPEL=[['aura','Reinigung meiner Aura'],['grenzen','Abgrenzen'],['spueren','Meinen Körper spüren'],['atem','Atemübungen gemacht'],['affirm','Meine Affirmationen gesprochen'],['massage','Massage'],['supplements','Supplements'],['meditation','Meditation'],['dank','Dankbarkeit'],['sauna','Sauna']];
 const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function tbLoad(){try{return JSON.parse(localStorage.getItem(TK))||{}}catch(e){return {}}}
 function tbSet(k,fn){const o=tbLoad(),d=o[k]||{b:[],t:[]};fn(d);if(!d.b.length&&!d.t.length)delete o[k];else o[k]=d;try{localStorage.setItem(TK,JSON.stringify(o))}catch(e){}}
