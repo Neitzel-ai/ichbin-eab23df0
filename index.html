@@ -177,9 +177,10 @@ a.tile,button.tile{cursor:pointer}a.tile:hover,button.tile:hover{border-color:va
 @media (prefers-reduced-motion:reduce){.ti,.cel g{animation:none!important}}
 .totop{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:50;width:46px;height:46px;padding:0;border-radius:50%;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);box-shadow:0 6px 18px -8px rgba(60,50,20,.45);cursor:pointer;text-decoration:none}
 .totop svg{width:22px;height:22px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.totop[hidden]{display:none}body:has(.sub:target) .totop-home{display:none}
-.mh{width:min(100%,340px);height:auto;flex:none;overflow:visible}.mh *{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.mh .mo,.mh .ms{stroke:color-mix(in srgb,var(--mc) 70%,light-dark(#2a2340,#fff))}.mh .mi{stroke:light-dark(#fbf1df,#2b2838)}.mh .ms{fill:light-dark(#fbf1df,#2b2838);stroke-width:1.6}.mh .ml{stroke:var(--gold);stroke-width:1.3}
+.mh{width:min(100%,280px);height:auto;flex:none;overflow:visible}.mh *{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .mh .t{stroke:var(--ic-t)}.mh .b{stroke:var(--ic-b)}.mh .g{stroke:var(--ic-g)}.mh .o{stroke:var(--ic-o)}.mh .mf{stroke:var(--ic-f)}.mh .mfl{fill:var(--ic-f);stroke-width:1.7}.mh .ml{stroke-width:1.7}.mh .mdot{fill:var(--ic-o);stroke:none}
-.mh .mh-fl{flood-color:color-mix(in srgb,var(--mc) 72%,light-dark(#2a2340,#fff))}.mh-st{stroke:var(--ic-o);stroke-width:1.6}.mh-halo{stroke-width:1.2;opacity:.55;transform-origin:150px 100px;animation:ti-breathe 5s ease-in-out infinite alternate}.mh-ring{stroke-width:.7;opacity:.45;stroke-dasharray:2 5}.mh-hand{animation:ti-float 6s ease-in-out infinite alternate}
+.mh .mh-fl{flood-color:color-mix(in srgb,var(--mc) 72%,light-dark(#2a2340,#fff))}.mh-st{stroke:var(--ic-o);stroke-width:1.6}.mh-halo{stroke-width:1.2;opacity:.55;transform-origin:100px 100px;animation:ti-breathe 5s ease-in-out infinite alternate}.mh-ring{stroke-width:.7;opacity:.45;stroke-dasharray:2 5}.mh-hand{animation:ti-float 6s ease-in-out infinite alternate}
 @media (prefers-reduced-motion:reduce){.mh *{animation:none!important}}
 .bsub{margin:-4px 0 12px;color:var(--mut);font-style:italic;font-size:19px}
 .empty{color:var(--mut);font-style:italic;padding:16px 0}
@@ -413,8 +414,37 @@ herz:{how:'Rechte Hand: Zeigefinger und Daumen berühren sich vor der Mitte der 
 solar:{how:'Lege die Handflächen aneinander und halte die Hände vor dem Bauch. Die Finger sind gestreckt und zeigen vom Körper weg, die Daumen sind überkreuzt.',ton:'RAM',sing:'Lang R-A-A-A-M'},
 sakral:{how:'Lege die Hände mit den Handflächen nach oben in den Schoß, die rechte Hand ruht auf der linken. Die Daumenspitzen berühren sich sanft.',ton:'VAM',sing:'Lang V-A-A-A-M'},
 wurzel:{how:'Daumen und Zeigefinger berühren sich an den Spitzen. Setz dich im Schneidersitz oder Lotussitz hin und lege die Hände so auf die Knie.',ton:'LAM',sing:'Lang L-A-A-A-M'}};
-const MUH=(id,col,src)=>{src=src||`Mudras/kontur-${id}.jpg`;const st=(x,y)=>`<path class="mh-st" d="M${x} ${y-6}v12M${x-6} ${y}h12"/>`;
-return `<svg class="mh" style="--mc:${col}" viewBox="0 0 300 200" role="img" aria-label="Handhaltung"><defs><filter id="mhf-${id}" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -.9 -1.77 -.33 2.9 0"/><feMorphology operator="dilate" radius=".55"/><feComponentTransfer result="a"><feFuncA type="linear" slope="1.3"/></feComponentTransfer><feFlood class="mh-fl"/><feComposite operator="in" in2="a"/></filter></defs><ellipse cx="150" cy="100" rx="140" ry="92" fill="${col}" opacity=".07"/><ellipse class="mh-halo" cx="150" cy="100" rx="140" ry="92" stroke="${col}"/><ellipse class="mh-ring" cx="150" cy="100" rx="147" ry="97" stroke="${col}"/><g class="mh-hand"><image href="${src}" x="12" y="12" width="276" height="176" preserveAspectRatio="xMidYMid meet" filter="url(#mhf-${id})"/></g>${st(272,28)}${st(26,172)}</svg>`};
+const MUH=(()=>{
+const pd=p=>{let d=`M${p[0][0]} ${p[0][1]}`;for(let i=1;i<p.length-1;i++){const m=[(p[i][0]+p[i+1][0])/2,(p[i][1]+p[i+1][1])/2];d+=`Q${p[i][0]} ${p[i][1]} ${m[0]} ${m[1]}`}const z=p[p.length-1];return d+`L${z[0]} ${z[1]}`},
+F=(p,w)=>`<path class="mo" d="${pd(p)}" style="stroke-width:${w+3.2}"/><path class="mi" d="${pd(p)}" style="stroke-width:${w}"/>`,
+S=d=>`<path class="ms" d="${d}"/>`,L=d=>`<path class="ml" d="${d}"/>`,
+mir=p=>p.map(([x,y])=>[200-x,y]),
+FF=(p,w)=>F(p,w)+F(mir(p),w),
+arms=F([[66,150],[44,204]],30)+F([[134,150],[156,204]],30),
+clasp=S('M56 118C56 104 70 98 100 98S144 104 144 118L142 146C138 162 122 168 100 168S62 162 58 146Z'),
+knu=[64,74,84,94,106,116,126,136].map((x,i)=>F([[x,112],[x+(i<4?2:-2),128]],10)).join(''),
+gyan=F([[104,104],[106,36]],16)+F([[120,106],[127,46]],15)+F([[134,114],[146,74]],13)
+ +S('M80 104C94 96 126 96 142 110C144 132 140 152 130 166L126 196H84L82 172C76 156 78 130 88 112Z')
+ +F([[94,106],[90,80],[78,68],[62,76],[60,96]],15)+F([[92,162],[64,148],[54,124],[60,100]],17)
+ +L('M90 136C104 130 118 132 130 140M96 152C108 146 118 148 126 152')+L('M101 70h10M101 54h10M118 74h10'),
+H={herz:gyan,wurzel:gyan,
+sakral:S('M14 140C20 120 44 104 70 108L76 160C52 168 26 160 14 140Z')
+ +F([[70,112],[148,108]],13)+F([[72,126],[156,124]],13)+F([[72,140],[154,141]],13)+F([[70,154],[146,157]],12)
+ +F([[130,118],[46,114]],13)+F([[128,132],[40,130]],13)+F([[128,146],[42,147]],13)+F([[130,158],[52,162]],12)
+ +S('M186 142C180 122 156 106 130 110L124 162C148 170 174 162 186 142Z')
+ +F([[56,112],[62,76],[97,70],[99,70]],15)+F([[144,112],[138,76],[103,70],[101,70]],15)
+ +L('M150 132C160 128 168 132 172 138M50 134C40 130 32 134 28 140'),
+solar:F([[100,100],[80,70]],14)
+ +F([[92,104],[168,100]],13)+F([[94,117],[176,115]],13)+F([[94,130],[170,130]],13)+F([[92,142],[158,144]],12)
+ +S('M8 112C30 106 46 102 62 98L104 96C110 116 110 132 102 150L62 152C44 146 28 140 8 138Z')
+ +F([[70,104],[102,74]],14)+L('M100 104V146M36 120C46 118 52 120 58 124'),
+kehle:arms+F([[72,108],[62,74],[96,60],[99,60]],15)+F([[128,108],[138,74],[104,60],[101,60]],15)+clasp+knu+L('M78 150C92 156 108 156 122 150'),
+krone:arms+F([[95,104],[96,40]],13)+F([[105,104],[104,40]],13)+clasp+knu+F([[70,124],[108,148]],14)+F([[130,124],[92,148]],14),
+stirn:arms+F([[90,104],[98,34]],14)+F([[110,104],[102,34]],14)
+ +S('M42 116C44 100 60 94 90 98L94 150C82 162 60 162 48 150Z')+S('M158 116C156 100 140 94 110 98L106 150C118 162 140 162 152 150Z')
+ +FF([[80,102],[82,82],[97,80]],13)+FF([[66,106],[66,96],[97,96]],12)+FF([[54,114],[56,108],[96,111]],11)
+ +FF([[86,140],[98,164]],14)+L('M60 134C70 130 80 132 86 136M140 134C130 130 120 132 114 136')};
+return (id,col)=>`<svg class="mh" style="--mc:${col}" viewBox="0 0 200 200" role="img" aria-label="Handhaltung"><circle cx="100" cy="100" r="86" fill="${col}" opacity=".08"/><circle class="mh-halo" cx="100" cy="100" r="90" stroke="${col}"/><circle class="mh-ring" cx="100" cy="100" r="96" stroke="${col}"/><clipPath id="mhc-${id}"><circle cx="100" cy="100" r="88"/></clipPath><g clip-path="url(#mhc-${id})"><g class="mh-hand">${H[id]||''}</g></g><path class="mh-st" d="M170 32v12M164 38h12M30 156v12M24 162h12"/></svg>`})();
 const MUDRA_TIPP='Halte die Mudra 3 bis 5 Minuten, atme ruhig und singe oder summe dabei die Keimsilbe. Wunderbar zusammen mit dem Klang.';
 function sym(c,cx,cy,r){
   let s='';const n=c.p;
