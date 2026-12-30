@@ -182,6 +182,9 @@ a.tile,button.tile{cursor:pointer}a.tile:hover,button.tile:hover{border-color:va
 .mh .t{stroke:var(--ic-t)}.mh .b{stroke:var(--ic-b)}.mh .g{stroke:var(--ic-g)}.mh .o{stroke:var(--ic-o)}.mh .mf{stroke:var(--ic-f)}.mh .mfl{fill:var(--ic-f);stroke-width:1.7}.mh .ml{stroke-width:1.7}.mh .mdot{fill:var(--ic-o);stroke:none}
 .mh .mh-fl{flood-color:color-mix(in srgb,var(--mc) 72%,light-dark(#2a2340,#fff))}.mh-st{stroke:var(--ic-o);stroke-width:1.6}.mh-halo{stroke-width:1.2;opacity:.55;transform-origin:100px 100px;animation:ti-breathe 5s ease-in-out infinite alternate}.mh-ring{stroke-width:.7;opacity:.45;stroke-dasharray:2 5}.mh-hand{animation:ti-float 6s ease-in-out infinite alternate}
 @media (prefers-reduced-motion:reduce){.mh *{animation:none!important}}
+.mrow .mhand{flex:0 1 380px;width:100%;background:#fff;border:1px solid color-mix(in srgb,var(--mc) 55%,transparent);border-radius:18px;overflow:hidden}
+.mrow .mhand img{display:block;width:100%;height:auto;background:none;border-radius:0;box-shadow:none;animation:ti-float 6s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){.mrow .mhand img{animation:none}}
 .bsub{margin:-4px 0 12px;color:var(--mut);font-style:italic;font-size:19px}
 .empty{color:var(--mut);font-style:italic;padding:16px 0}
 /* Detail */
@@ -407,14 +410,14 @@ const C=[
 const chOf=r=>C.filter(c=>c.r.includes(r.id));
 /* Mudras zu den Chakren (Handhaltung nach der Vorlage „Chakra Mudras & Mantras“), Bilder in Mudras/<id>.jpg */
 const MU={
-krone:{how:'Lege die Fingerspitzen beider Hände aneinander, alle Finger zeigen nach oben. Die Handflächen bleiben leicht geöffnet, so entsteht ein spitzes Dach. Halte die Hände vor der Brust.',ton:'OM',sing:'Lang A-A-A-U-U-M'},
-stirn:{how:'Strecke beide Zeigefinger gerade nach oben. Die übrigen Finger sind gebeugt, und die Hände berühren sich an den gebeugten Fingern. Halte die Hände vor der Brust.',ton:'OM',sing:'Lang A-A-A-U-U-M'},
-kehle:{how:'Verschränke die Finger nach innen. Die Zeigefinger sind gestreckt und berühren sich an den Spitzen, so entsteht ein Dreieck. Die Daumen berühren sich und bilden darunter einen kleinen Kreis.',ton:'HAM',sing:'Lang H-A-A-A-M'},
-herz:{how:'Lass bei beiden Händen Daumen und Zeigefinger sich an den Spitzen berühren, so entsteht ein Kreis. Die übrigen Finger sind locker gestreckt. Halte die Hände nebeneinander vor der Mitte deiner Brust.',ton:'YAM',sing:'Lang Y-A-A-A-M'},
-solar:{how:'Strecke den Zeigefinger einer Hand gerade nach oben. Die übrigen Finger sind gebeugt, der Daumen liegt locker darüber. Halte die Hand vor deinem Bauch, auf Höhe des Solarplexus.',ton:'RAM',sing:'Lang R-A-A-A-M'},
-sakral:{how:'Lege die Hände locker übereinander, die Handflächen zeigen zueinander. Die Finger der oberen Hand ruhen sanft auf der unteren Hand. Halte sie entspannt vor dem Unterbauch.',ton:'VAM',sing:'Lang V-A-A-A-M'},
-wurzel:{how:'Lege die Hände aneinander. Die Mittelfinger sind gestreckt und berühren sich an den Spitzen, die übrigen Finger sind nach innen verschränkt. Die Daumen berühren sich und bilden einen Kreis. Halte die Hände vor dem Unterbauch.',ton:'LAM',sing:'Lang L-A-A-A-M'}};
-const MUH=(id,col,src)=>`<svg class="mh" style="--mc:${col}" viewBox="0 0 200 200" role="img" aria-label="Handhaltung"><clipPath id="mhc-${id}"><circle cx="100" cy="100" r="89"/></clipPath><circle cx="100" cy="100" r="89" fill="#f8f6f1"/><circle class="mh-halo" cx="100" cy="100" r="91" stroke="${col}"/><circle class="mh-ring" cx="100" cy="100" r="97" stroke="${col}"/><g clip-path="url(#mhc-${id})"><g class="mh-hand"><image href="${src||`Mudras/hand-${id}.jpg`}" x="4" y="26" width="192" height="146" preserveAspectRatio="xMidYMid meet"/></g></g><path class="mh-st" d="M172 30v12M166 36h12M28 158v12M22 164h12"/></svg>`;
+krone:{ton:'OM',sing:'Lang A-A-A-U-U-M'},
+stirn:{ton:'OM',sing:'Lang A-A-A-U-U-M'},
+kehle:{ton:'HAM',sing:'Lang H-A-A-A-M'},
+herz:{ton:'YAM',sing:'Lang Y-A-A-A-M'},
+solar:{ton:'RAM',sing:'Lang R-A-A-A-M'},
+sakral:{ton:'VAM',sing:'Lang V-A-A-A-M'},
+wurzel:{ton:'LAM',sing:'Lang L-A-A-A-M'}};
+const MUH=(id,col,src)=>`<div class="mhand" style="--mc:${col}"><img src="${src||`Mudras/mudra-${id}.jpg`}" width="900" height="640" alt="Handhaltung der Mudra"></div>`;
 const MUDRA_TIPP='Halte die Mudra 3 bis 5 Minuten, atme ruhig und singe oder summe dabei die Keimsilbe. Wunderbar zusammen mit dem Klang.';
 function sym(c,cx,cy,r){
   let s='';const n=c.p;
@@ -499,7 +502,7 @@ function panel(){
      <div class="prow"><label for="vol">Lautstärke <input id="vol" type="range" min="5" max="100" value="35"></label>
      <label for="dur">Dauer <select id="dur"><option value="3">3 Min.</option><option value="5" selected>5 Min.</option><option value="10">10 Min.</option><option value="20">20 Min.</option></select></label>
      <span class="timer" id="tm"></span></div></div></div><p class="pmeta">Kopfhörer empfohlen</p></section>
-    <section class="ccard" style="--cc:${c.c}"><h3>Deine Mudra</h3><div class="mrow">${MUH(c.id,c.c)}<div><p>${m.how}</p><p class="ton">Keimsilbe <b>${m.ton}</b> · ${m.sing}</p><p class="pmeta">Keimsilbe im Chor, zum Mitsingen</p><audio class="silbe" controls loop preload="none" src="werkzeug/audio/chor-${m.ton.toLowerCase()}.m4a"></audio></div></div><p class="pmeta">${MUDRA_TIPP}</p></section>
+    <section class="ccard" style="--cc:${c.c}"><h3>Deine Mudra</h3><div class="mrow">${MUH(c.id,c.c)}<div><p class="ton">Keimsilbe <b>${m.ton}</b> · ${m.sing}</p><p class="pmeta">Keimsilbe im Chor, zum Mitsingen</p><audio class="silbe" controls loop preload="none" src="werkzeug/audio/chor-${m.ton.toLowerCase()}.m4a"></audio></div></div><p class="pmeta">${MUDRA_TIPP}</p></section>
     ${c.r.map(id=>{const r=R.find(z=>z.id===id);return `<h3 class="bh">${r.n}</h3><ul class="list">${r.x.map(x=>item(x)).join('')}</ul>`}).join('')}`;
     $('pbtn').onclick=()=>osc?stop():play(c.hz);$('vol').oninput=()=>{if(gain)gain.gain.setTargetAtTime(+$('vol').value/100*.3,ac.currentTime,.1)};return}
   const r=R.find(z=>z.id===cur);
